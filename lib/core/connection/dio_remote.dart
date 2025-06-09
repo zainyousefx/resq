@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:resqtraining/core/constants/api_constants.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
 
 class DioSingleton {
   static final DioSingleton _instance = DioSingleton._internal();

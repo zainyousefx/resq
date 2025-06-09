@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:resqtraining/Features/prepare/screens/safety_tips_screen/safety_tips_Screen.dart';
 
-import 'package:resqtraining/core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
-
+import '../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
 import '../../../core/common/widgets/custom_shapes/buttons/card_button.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/constants/text_strings.dart';
 import '../../home/screens/widgets/home_appbar.dart';
+import 'package:get/get.dart';
 
 class PrepareScreen extends StatelessWidget {
   const PrepareScreen({super.key});
@@ -37,8 +37,8 @@ class PrepareScreen extends StatelessWidget {
                       Expanded(
                         child: RCardButton(
                           title: "SAFETY TIPS",
-                          onTap: (){},
-                          //onTap: () => Get.to(() => SafetyTipsView()),
+
+                          onTap: () => Get.to(() => SafetyTipsView()),
                         ),
                       ),
                       const SizedBox(width: RSizes.spaceBtwItems),
