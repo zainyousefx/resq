@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:resqtraining/Features/auth/controllers.onboarding/onboarding_contoller.dart';
 import 'package:resqtraining/Features/auth/screens/onboarding/widgets/onboarding_navigation.dart';
 import 'package:resqtraining/Features/auth/screens/onboarding/widgets/onboarding_nextbutton.dart';
 import 'package:resqtraining/Features/auth/screens/onboarding/widgets/onboarding_page.dart';
@@ -8,6 +7,8 @@ import 'package:resqtraining/Features/auth/screens/onboarding/widgets/onboarding
 
 import 'package:resqtraining/core/constants/images_strings.dart';
 import 'package:resqtraining/core/constants/text_strings.dart';
+
+import '../../controllers/onboarding/onboarding_contoller.dart';
 
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});

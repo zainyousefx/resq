@@ -8,6 +8,9 @@ class RImages{
   static const String google = "assets/logos/google-icon.png";
   static const String facebook = "assets/logos/facebook-icon.png";
 
+  // -- profile
+  static const String user = 'assets/logos/user.png';
+
 
   // -- OnBoarding Images
   static const String onBoardingImage1 = 'assets/images/on_boarding_images/onboarding_alert.gif';
@@ -21,5 +24,6 @@ class RImages{
   static const String deliveredInPlaneIllustration = "assets/images/animations/sammy-line-come-back-later.png";
   static const String deliveredEmailIllustration = "assets/images/animations/sammy-line-man-receives-a-mail.png";
   static const String verifyIllustration = "assets/images/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
+  static const String docerAnimation = "assets/images/animations/animation-of-docer.json";
 
 }

@@ -22,7 +22,7 @@ class RAppBarTheme{
     scrolledUnderElevation: 0,
     backgroundColor: Colors.transparent,
     surfaceTintColor: Colors.transparent,
-    iconTheme: IconThemeData(color: RColors.black, size: RSizes.iconMd),
+    iconTheme: IconThemeData(color: RColors.white, size: RSizes.iconMd),
     actionsIconTheme: IconThemeData(color: RColors.white, size: RSizes.iconMd),
     titleTextStyle: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600, color: RColors.white),
   );

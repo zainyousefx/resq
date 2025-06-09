@@ -1,13 +1,12 @@
 /// this class is for all the app text in String formats.
 
-class RTexts{
-
+class RTexts {
   // -- Global Texts
   static const String and = "and";
   static const String skip = "Skip";
   static const String done = "Done";
   static const String submit = "Submit";
-  static const String appName = "T-Store";
+  static const String appName = "ResQ";
   static const String RContinue = "Continue";
 
   // -- OnBoarding Texts
@@ -15,9 +14,12 @@ class RTexts{
   static const String onBoardingTitle2 = 'Nearby Help';
   static const String onBoardingTitle3 = 'Learn & Stay Ready';
 
-  static const String onBoardingSubTitle1 = 'Receive instant alerts for nearby earthquakes or wildfires.';
-  static const String onBoardingSubTitle2 = 'Locate the closest shelters, hospitals, and rescue teams using real-time maps.';
-  static const String onBoardingSubTitle3 = 'Access safety tips and emergency contact tools — all in one place';
+  static const String onBoardingSubTitle1 =
+      'Receive instant alerts for nearby earthquakes or wildfires.';
+  static const String onBoardingSubTitle2 =
+      'Locate the closest shelters, hospitals, and rescue teams using real-time maps.';
+  static const String onBoardingSubTitle3 =
+      'Access safety tips and emergency contact tools — all in one place';
 
   // -- Authentication Forms
   static const String firstName = "First Name";
@@ -40,18 +42,30 @@ class RTexts{
   static const String resendEmail = "Resend Email";
   static const String resendEmailIn = "Resend email in";
 
-
   // -- Authentication Headings
   static const String loginTitle = "Welcome back!";
-  static const String loginSubTitle = "Discover Limitless Choices and Unmatched Convenience.";
+  static const String loginSubTitle =
+      "Discover Limitless Choices and Unmatched Convenience.";
   static const String signupTitle = "Let’s create your account";
   static const String forgetPasswordTitle = "Forget password";
-  static const String forgetPasswordSubTitle = "Don’t worry sometimes people can forget too, enter your email and we will send you a password reset link.";
+  static const String forgetPasswordSubTitle =
+      "Don’t worry sometimes people can forget too, enter your email and we will send you a password reset link.";
   static const String changeYourPasswordTitle = "Password Reset Email Sent";
-  static const String changeYourPasswordSubTitle = "Your Account Security is Our Priority! We've Sent You a Secure Link to Safely Change Your Password and Keep Your Account Protected.";
+  static const String changeYourPasswordSubTitle =
+      "Your Account Security is Our Priority! We've Sent You a Secure Link to Safely Change Your Password and Keep Your Account Protected.";
   static const String confirmEmail = "Verify your email address!";
-  static const String confirmEmailSubTitle = "Congratulations! Your Account Awaits: Verify Your Email to Start Using the App.";
-  static const String emailNotReceivedMessage = "Didn’t get the email? Check your junk/spam or resend it.";
-  static const String yourAccountCreatedTitle = "Your account successfully created!";
-  static const String yourAccountCreatedSubTitle = "Welcome to ResQ app : Your Account is Created.";
+  static const String confirmEmailSubTitle =
+      "Congratulations! Your Account Awaits: Verify Your Email to Start Using the App.";
+  static const String emailNotReceivedMessage =
+      "Didn’t get the email? Check your junk/spam or resend it.";
+  static const String yourAccountCreatedTitle =
+      "Your account successfully created!";
+  static const String yourAccountCreatedSubTitle =
+      "Welcome to ResQ app : Your Account is Created.";
+
+  //-- home
+  static const String homeAppbarTitle = "Good day Zain!";
+  static const String homeAppbarSubTitle = "My Home Location";
+  static const String prepareAppbarTitle = "Good day Zain!";
+  static const String prepareAppbarSubTitle = "Be Prepared";
 }

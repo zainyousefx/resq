@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:resqtraining/Features/auth/controllers.onboarding/onboarding_contoller.dart';
-
 import '../../../../../core/constants/sizes.dart';
 import '../../../../../core/utils/device/device_utility.dart';
+import '../../../controllers/onboarding/onboarding_contoller.dart';
 
 
 class OnBoardingSkip extends StatelessWidget {

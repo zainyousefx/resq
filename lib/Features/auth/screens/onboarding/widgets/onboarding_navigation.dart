@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:resqtraining/Features/auth/controllers.onboarding/onboarding_contoller.dart';
+
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../../core/constants/colors.dart';
 import '../../../../../core/constants/sizes.dart';
 import '../../../../../core/utils/device/device_utility.dart';
 import '../../../../../core/utils/helpers/helper_functions.dart';
+import '../../../controllers/onboarding/onboarding_contoller.dart';
 
 
 class onBoardingNavigation extends StatelessWidget {
