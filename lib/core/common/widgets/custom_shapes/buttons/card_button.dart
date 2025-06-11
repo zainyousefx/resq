@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/core/constants/colors.dart';
 
+import '../../../../constants/sizes.dart';
 import '../../../../utils/helpers/helper_functions.dart';
+import 'arrow_icon.dart';
 
 class RCardButton extends StatelessWidget {
   const RCardButton({
@@ -22,7 +24,7 @@ class RCardButton extends StatelessWidget {
     /// responsive  sizes based on screen width
     final horizontalPadding = width * 0.04;
     final verticalPadding = width * 0.03;
-    final iconSize = width * 0.04;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -61,18 +63,7 @@ class RCardButton extends StatelessWidget {
                   .titleMedium!
                   .copyWith(fontWeight: FontWeight.bold),
             ),
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: dark ? RColors.darkContainer : RColors.borderPrimary,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                Iconsax.arrow_right_3,
-                color: RColors.primary,
-                size: iconSize,
-              ),
-            )
+            const ArrowIconButton()
           ],
         ),
       ),
