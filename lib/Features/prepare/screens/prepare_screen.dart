@@ -9,6 +9,8 @@ import '../../../core/constants/text_strings.dart';
 import '../../home/screens/widgets/home_appbar.dart';
 import 'package:get/get.dart';
 
+import 'first_aid_screen/first_aid_screen.dart';
+
 class PrepareScreen extends StatelessWidget {
   const PrepareScreen({super.key});
 
@@ -45,7 +47,7 @@ class PrepareScreen extends StatelessWidget {
                       Expanded(
                         child: RCardButton(
                           title: "FIRST AID",
-                          onTap: () {},
+                          onTap: () => Get.to(() => FirstAidListView()),
                         ),
                       ),
                     ],
