@@ -29,7 +29,7 @@ class SafetyTipsController extends GetxController {
           .toList();
       safetyModules.value = modules;
     } catch (e) {
-      Get.snackbar("Error", "Failed to fetch safety tips");
+      Get.snackbar("Error", "Failed to fetch safety tips: $e");
     } finally {
       isLoading.value = false;
     }
