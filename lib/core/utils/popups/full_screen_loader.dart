@@ -40,4 +40,13 @@ class RFullScreenLoader {
   static stopLoading() {
     Navigator.of(Get.overlayContext!).pop(); // Close the dialog using the Navigator
   }
+
+  /// this is for showing an animation for 2 seconds for signup completed and going to next screen
+  static Future<void> showSuccessAndNavigate(String text, String animation, VoidCallback onComplete) async {
+    openLoadingDialog(text, animation);
+    await Future.delayed(const Duration(seconds: 3));
+    stopLoading();
+    onComplete();
+  }
 }
+
