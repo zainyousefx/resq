@@ -8,7 +8,7 @@ import '../../controllers/first_aid_controller.dart';
 import 'first_aid_details_screen.dart';
 
 class FirstAidListView extends StatelessWidget {
-  final controller = Get.put(FirstAidController());
+  final FirstAidController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
