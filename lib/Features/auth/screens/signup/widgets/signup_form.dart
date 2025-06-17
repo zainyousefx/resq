@@ -15,9 +15,10 @@ class RSignupForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(SignUpController());
+    final SignUpController controller = Get.find();
     return Form(
       key: controller.signupFormKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         children: [
           Row(
@@ -26,7 +27,8 @@ class RSignupForm extends StatelessWidget {
               Expanded(
                 child: TextFormField(
                   controller: controller.firstName,
-                  validator: (value) => RValidator.validateEmptyText('first name', value),
+                  validator: (value) =>
+                      RValidator.validateEmptyText('first name', value),
                   expands: false,
                   decoration: const InputDecoration(
                       labelText: RTexts.firstName,
@@ -39,7 +41,8 @@ class RSignupForm extends StatelessWidget {
               Expanded(
                 child: TextFormField(
                   controller: controller.lastName,
-                  validator: (value) => RValidator.validateEmptyText('last name', value),
+                  validator: (value) =>
+                      RValidator.validateEmptyText('last name', value),
                   expands: false,
                   decoration: const InputDecoration(
                       labelText: RTexts.lastName,
@@ -53,7 +56,8 @@ class RSignupForm extends StatelessWidget {
           ///username
           TextFormField(
             controller: controller.username,
-            validator: (value) => RValidator.validateEmptyText('Username', value),
+            validator: (value) =>
+                RValidator.validateEmptyText('Username', value),
             expands: false,
             decoration: const InputDecoration(
                 labelText: RTexts.username,
@@ -80,15 +84,23 @@ class RSignupForm extends StatelessWidget {
           const SizedBox(height: RSizes.spaceBtwInputFields),
 
           ///password
-          TextFormField(
-            controller: controller.password,
-            validator: (value) => RValidator.validatePassword(value),
-            //expands: true,
-            decoration: const InputDecoration(
-                labelText: RTexts.password,
-                prefixIcon: Icon(Iconsax.password_check),
-                suffixIcon: Icon(Iconsax.eye_slash)),
-          ),
+          Obx(() => TextFormField(
+                controller: controller.password,
+                validator: (value) => RValidator.validatePassword(value),
+                obscureText: !controller.isPasswordVisible.value,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Iconsax.password_check),
+                  labelText: RTexts.password,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      controller.isPasswordVisible.value
+                          ? Iconsax.eye
+                          : Iconsax.eye_slash,
+                    ),
+                    onPressed: () => controller.isPasswordVisible.toggle(),
+                  ),
+                ),
+              )),
           const SizedBox(height: RSizes.spaceBtwInputFields),
 
           /// terms and conditions
@@ -99,7 +111,16 @@ class RSignupForm extends StatelessWidget {
           SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () => controller.signup(),
+                onPressed: () async {
+                  final controller = SignUpController.instance;
+                  if (controller.signupFormKey.currentState!.validate()) {
+                    bool otpSent = await controller.generateOTP();
+                    if (otpSent) {
+                      Get.to(() =>
+                          const VerifyEmailScreen()); // Navigate to OTP screen
+                    }
+                  }
+                },
                 child: const Text(RTexts.createAccount),
               ))
         ],

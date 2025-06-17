@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_common/get_reset.dart';
 import 'package:get/get_utils/get_utils.dart';
 import 'package:resqtraining/Features/auth/screens/login/widgets/login_form.dart';
 import 'package:resqtraining/Features/auth/screens/login/widgets/login_header.dart';
