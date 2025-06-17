@@ -1,76 +1,103 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
-import 'package:resqtraining/Features/auth/screens/login/login.dart';
-import 'package:resqtraining/core/common/widgets/success_screen/succes_screen.dart';
-import 'package:resqtraining/core/constants/sizes.dart';
-
-import '../../../../core/constants/images_strings.dart';
-import '../../../../core/constants/text_strings.dart';
+import 'package:resqtraining/core/constants/colors.dart';
+import '../../../../core/common/widgets/appbar/appbar.dart';
+import '../../../../core/constants/sizes.dart';
 import '../../../../core/utils/helpers/helper_functions.dart';
+import '../../controllers/signup/signup_controller.dart';
 
 class VerifyEmailScreen extends StatelessWidget {
   const VerifyEmailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = SignUpController.instance;
+
+    // Start the countdown when the screen first loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.startCountdown();
+    });
+
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
-              onPressed: () => Get.offAll(() => const LoginScreen()),
-              icon: const Icon(CupertinoIcons.clear))
-        ],
+      appBar: const RAppBar(
+        title: Text('Verify Email'),
+        showBackArrow: true,
       ),
-      body: SingleChildScrollView(
-          // padding to give default equal space on all sides in all screens
-          child: Padding(
-        padding: const EdgeInsets.all(RSizes.defaultSpace),
+      body: Padding(
+        padding: const EdgeInsets.all(RSizes.md),
         child: Column(
           children: [
-            /// Image
-            Image(
-                image: const AssetImage(RImages.deliveredEmailIllustration),
-                width: RHelperFunctions.screenWidth() * 0.6),
-            const SizedBox(height: RSizes.spaceBtwSections),
-
-            /// Title and SubTitle
-            Text(RTexts.confirmEmail,
-                style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center),
+            const Text(
+              "Enter the OTP sent to your email",
+              style: TextStyle(fontSize: RSizes.fontSizeMd),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: RSizes.spaceBtwItems),
-            Text('support@resq.com',
-                style: Theme.of(context).textTheme.labelLarge,
-                textAlign: TextAlign.center),
-            const SizedBox(height: RSizes.spaceBtwItems),
-            Text(RTexts.confirmEmailSubTitle,
-                style: Theme.of(context).textTheme.labelMedium,
-                textAlign: TextAlign.center),
-            const SizedBox(height: RSizes.spaceBtwSections),
 
-            /// Buttons
+            /// OTP Input
+            OtpTextField(
+              numberOfFields: 6,
+              focusedBorderColor: RColors.primary,
+              borderColor: RColors.white,
+              showFieldAsBox: true,
+              onCodeChanged: (String code) {
+                controller.otp.text = code;
+              },
+              onSubmit: (String verificationCode) {
+                controller.otp.text = verificationCode;
+              },
+            ),
+
+            const SizedBox(height: RSizes.defaultSpace),
+
+            /// Countdown Timer
+            Obx(() {
+              final minutes = (controller.remainingTime.value ~/ 60)
+                  .toString()
+                  .padLeft(2, '0');
+              final seconds = (controller.remainingTime.value % 60)
+                  .toString()
+                  .padLeft(2, '0');
+              return Text(
+                "Resend available in $minutes:$seconds",
+                style: const TextStyle(
+                  fontSize: RSizes.fontSizeSm,
+                  color: Colors.grey,
+                ),
+              );
+            }),
+
+            const SizedBox(height: RSizes.spaceBtwItems),
+
+            /// Resend OTP Button
+            Obx(() => SizedBox(
+              width:  RHelperFunctions.screenWidth() * 0.5,
+              child: ElevatedButton.icon(
+                onPressed: controller.resendAvailable.value
+                    ? () => controller.resendOTP()
+                    : null, // Disabled until countdown ends
+                icon: const Icon(Icons.refresh),
+                label: const Text("Resend OTP"),
+              ),
+            )),
+
+            const SizedBox(height: RSizes.defaultSpace),
+
+            /// Submit/Verify Button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                  onPressed: () => Get.to(() => SuccesScreen(
-                        image: RImages.staticSuccessIllustration,
-                        title: RTexts.yourAccountCreatedTitle,
-                        subTitle: RTexts.yourAccountCreatedSubTitle,
-                        onPressed: () => Get.to(() => const LoginScreen()),
-                      )),
-                  child: const Text(RTexts.RContinue)),
-            ),
-            const SizedBox(height: RSizes.spaceBtwItems),
-
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                  onPressed: () {}, child: const Text(RTexts.resendEmail)),
-            ),
+                onPressed: () => controller.signup(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: RColors.primary,
+                ),
+                child: const Text('Verify & Signup'),
+              ),
+            )
           ],
         ),
-      )),
+      ),
     );
   }
 }
