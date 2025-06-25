@@ -134,7 +134,7 @@ class MapControllerr extends GetxController {
 
               if (i == paths.length - 1) {
                 mapController.animateCamera(
-                  CameraUpdate.newLatLngZoom(LatLng(endLat, endLon), 15),
+                  CameraUpdate.newLatLngZoom(LatLng(endLat, endLon), 14),
                 );
               }
             }
