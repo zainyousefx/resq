@@ -27,4 +27,9 @@ class RImages{
   static const String docerAnimation = "assets/images/animations/animation-of-docer.json";
   static const String checkRegisterAnimation = "assets/images/animations/check-register.json";
 
+  // -- maps icons
+  static const String hospitalIcon = "assets/icons/hospital.png";
+  static const String shelterIcon = "assets/icons/shelter.png";
+  static const String policeIcon = "assets/icons/police.png";
+
 }
