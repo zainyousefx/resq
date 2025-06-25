@@ -23,23 +23,27 @@ class NavigationMenu extends StatelessWidget {
             height: 80,
             elevation: 0,
             selectedIndex: controller.selectedIndex.value,
-            onDestinationSelected: (index) => controller.selectedIndex.value = index,
+            onDestinationSelected: (index) =>
+                controller.selectedIndex.value = index,
             backgroundColor: darkMode ? RColors.black : Colors.white,
-            indicatorColor: darkMode ? RColors.white.withOpacity(0.1) : RColors.black.withOpacity(0.1),
+            indicatorColor: darkMode
+                ? RColors.white.withOpacity(0.1)
+                : RColors.black.withOpacity(0.1),
             destinations: const [
-            NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Iconsax.check), label: 'prepare'),
-            NavigationDestination(icon: Icon(Iconsax.location), label: 'Maps'),
-            NavigationDestination(icon: Icon(Iconsax.user), label: 'profile'),
-
-          ],
+              NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
+              NavigationDestination(
+                  icon: Icon(Iconsax.check), label: 'prepare'),
+              NavigationDestination(
+                  icon: Icon(Iconsax.location), label: 'Maps'),
+              NavigationDestination(icon: Icon(Iconsax.user), label: 'profile'),
+            ],
           ),
         ),
-        body:  Obx(() =>  controller.screens[controller.selectedIndex.value])
-    );
+        body: Obx(() => controller.screens[controller.selectedIndex.value]));
   }
 }
-class NavigationController extends GetxController{
+
+class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
 
   final screens = [
