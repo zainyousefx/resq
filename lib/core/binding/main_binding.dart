@@ -4,6 +4,7 @@ import '../../Features/auth/controllers/login/login_controller.dart';
 import '../../Features/auth/controllers/password_configuration/forgot_password_controller.dart';
 import '../../Features/auth/controllers/password_configuration/reset_password_controller.dart';
 import '../../Features/maps/controllers/map_controller.dart';
+import '../../Features/personalization/controllers/settings_controller.dart';
 import '../../Features/prepare/controllers/first_aid_controller.dart';
 import '../../Features/prepare/controllers/safety_tips_controller.dart';
 import '../../Features/prepare/controllers/safety_tips_details_controller.dart';
@@ -29,6 +30,10 @@ class MainBinding extends Bindings {
 
     /// map controller
      Get.lazyPut<MapControllerr>(() => MapControllerr(), fenix: true);
+
+    /// settings controller
+    Get.lazyPut<SettingsController>(() => SettingsController(), fenix: true);
+
 
 
 
