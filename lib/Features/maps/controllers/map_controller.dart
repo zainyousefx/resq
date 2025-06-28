@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../core/connection/dio_remote.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/images_strings.dart';
+import '../../../core/utils/popups/loaders.dart';
 
 class MapControllerr extends GetxController {
   final Rx<CameraPosition> initialCameraPosition = const CameraPosition(
@@ -143,11 +144,10 @@ class MapControllerr extends GetxController {
 
         markers.value = newMarkers;
       } else {
-        print("Unexpected response format: ${response.data}");
+        RLoaders.errorSnackBar(title: "Unexpected response format:", message:response.data );
       }
-    } catch (e, s) {
-      print("Error fetching markers: $e");
-      print("StackTrace: $s");
+    } catch (e) {
+      RLoaders.errorSnackBar(title: "Error fetching markers:", message:e );
     } finally {
       isLoading.value = false;
     }
@@ -193,10 +193,10 @@ class MapControllerr extends GetxController {
           ),
         );
       } else {
-        print("Invalid route response: ${response.data}");
+        RLoaders.errorSnackBar(title: "Invalid route response:", message:response.data );
       }
     } catch (e, s) {
-      print("Error fetching route: $e\n$s");
+      RLoaders.errorSnackBar(title: "Error fetching route:", message:"$e\n$s" );
     } finally {
       isLoading.value = false;
     }
