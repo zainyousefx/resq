@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+
+import '../../../constants/colors.dart';
 
 class RSectionHeading extends StatelessWidget {
   const RSectionHeading(
@@ -6,12 +9,11 @@ class RSectionHeading extends StatelessWidget {
       this.textColor,
       this.showActionButton = true,
       required this.title,
-      this.buttonTitle = 'view all',
       this.onPressed});
 
   final Color? textColor;
   final bool showActionButton;
-  final String title, buttonTitle;
+  final String title;
   final void Function()? onPressed;
 
   @override
@@ -26,7 +28,10 @@ class RSectionHeading extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis),
         if (showActionButton)
-          TextButton(onPressed: onPressed, child: Text(buttonTitle))
+          IconButton(
+            onPressed: onPressed,
+            icon: const Icon(Iconsax.edit, color: RColors.primary),
+          ),
       ],
     );
   }
