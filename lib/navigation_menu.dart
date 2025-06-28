@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:resqtraining/Features/personalization/screens/settings/settings.dart';
 import 'package:resqtraining/core/constants/colors.dart';
 import 'package:resqtraining/core/utils/helpers/helper_functions.dart';
 
 import 'Features/home/screens/home.dart';
 import 'Features/maps/screens/map_screen.dart';
+import 'Features/personalization/screens/settings.dart';
 import 'Features/prepare/screens/prepare_screen.dart';
 
 class NavigationMenu extends StatelessWidget {
