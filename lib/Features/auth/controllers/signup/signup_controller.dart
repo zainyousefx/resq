@@ -9,6 +9,7 @@ import '../../../../data/services/auth_service.dart';
 import '../../../../navigation_menu.dart';
 import '../../models/token_model.dart';
 import '../../models/user_model.dart';
+import 'package:dio/dio.dart';
 
 /// Controller for handling signup logic with OTP verification and user registration
 class SignUpController extends GetxController {
@@ -162,7 +163,29 @@ class SignUpController extends GetxController {
       }
     } catch (e) {
       RFullScreenLoader.stopLoading();
-      RLoaders.errorSnackBar(title: 'Error', message: e.toString());
+
+      if (e is DioException && e.response != null) {
+        final data = e.response?.data;
+        String errorMessage = 'Signup failed. Please try again.';
+
+        if (data is Map<String, dynamic>) {
+          final firstErrorEntry = data.entries.first;
+          final value = firstErrorEntry.value;
+
+          if (value is List && value.isNotEmpty) {
+            errorMessage = value.first.toString();
+          } else if (value is String) {
+            errorMessage = value;
+          }
+        }
+
+        RLoaders.errorSnackBar(title: 'Signup Failed', message: errorMessage);
+      } else {
+        RLoaders.errorSnackBar(
+          title: 'Error',
+          message: 'Something went wrong. Please try again.',
+        );
+      }
     }
   }
 }

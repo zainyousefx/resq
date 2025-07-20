@@ -58,15 +58,20 @@ class LoginController extends GetxController {
             () => Get.offAll(() => const NavigationMenu()),
       );
     } catch (e) {
-      //stop animation loading
+      // Stop loading animation
       RFullScreenLoader.stopLoading();
 
-      // Handle error responses
       if (e is DioException && e.response != null) {
-        final errorMsg = e.response?.data['message'] ?? 'Login failed. Please try again.';
+        final data = e.response?.data;
+
+        final errorMsg = data['error'] ??
+            data['message'] ??
+            'Login failed. Please try again.';
+
         RLoaders.errorSnackBar(title: "Login Failed", message: errorMsg);
       } else {
-        RLoaders.errorSnackBar(title: "Error", message: "Something went wrong. Please try again.");
+        RLoaders.errorSnackBar(
+            title: "Error", message: "Something went wrong. Please try again.");
       }
     }
   }
