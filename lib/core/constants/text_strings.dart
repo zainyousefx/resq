@@ -65,7 +65,10 @@ class RTexts {
 
   //-- home
   static const String homeAppbarTitle = "Good day Zain!";
-  static const String homeAppbarSubTitle = "My Home Location";
+  static const String homeAppbarSubTitle = "Latest Earthquakes";
+
+  //-- prepare
   static const String prepareAppbarTitle = "Good day Zain!";
   static const String prepareAppbarSubTitle = "Be Prepared";
+  static const String prepareCloseFriendsSubTitle = "My Trusted Contacts";
 }

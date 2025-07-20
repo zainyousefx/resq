@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:resqtraining/Features/personalization/screens/edit_user_info_screen.dart';
 
 import '../../../../core/common/widgets/appbar/appbar.dart';
 import '../../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
@@ -26,7 +27,7 @@ class SettingsScreen extends StatelessWidget {
       body: Obx(() {
         final profile = controller.userProfile.value;
         if (profile == null) {
-          return const Center(child: CircularProgressIndicator());
+          return const SizedBox.shrink();
         }
 
         return SingleChildScrollView(
@@ -44,17 +45,19 @@ class SettingsScreen extends StatelessWidget {
                             .apply(color: RColors.white),
                       ),
                     ),
-                    RUserProfileTile(
-                      onPressed: () {
-                        // TODO: handle profile edit
-                      },
-                      name:
-                      "${profile.user.firstName} ${profile.user.lastName}",
-                      email: profile.user.email,
-                      imageUrl: profile.profilePictures.isNotEmpty
-                          ? '$imagesAPI${profile.profilePictures.first}'
-                          :'$imagesAPI/media/profile/default_profile.jpg',
-                    ),
+        RUserProfileTile(
+        onImageTap: controller.isUploadingPicture.value
+        ? () {}  // disable tap during upload
+            : () async {
+        await controller.updateProfilePicture();
+        },
+        name: "${profile.user.firstName} ${profile.user.lastName}",
+        email: profile.user.email,
+        imageUrl: profile.profilePictures.isNotEmpty
+        ? '$imagesAPI${profile.profilePictures.first}'
+            : '$imagesAPI/media/profile/default_profile.jpg',
+        isLoading: controller.isUploadingPicture.value,
+        ),
                     const SizedBox(height: RSizes.spaceBtwSections),
                   ],
                 ),
@@ -63,7 +66,9 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(RSizes.defaultSpace),
                 child: Column(
                   children: [
-                    const RSectionHeading(title: 'USER INFO'),
+                     RSectionHeading(title: 'USER INFO', onPressed: () {
+                      Get.to(() => EditUserInfoScreen());
+                    } ),
                     const SizedBox(height: RSizes.spaceBtwItems),
                     RSettingsMenuTile(
                       icon: Iconsax.user,
@@ -86,7 +91,7 @@ class SettingsScreen extends StatelessWidget {
 
                      RSectionHeading(title: 'PERSONAL INFO', onPressed: () {
                       Get.to(() => EditPersonalInfoScreen());
-                    }, ),
+                    } ),
                     const SizedBox(height: RSizes.spaceBtwItems),
 
                     RSettingsMenuTile(
@@ -121,8 +126,9 @@ class SettingsScreen extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton(
-                        onPressed: () {
-                          // TODO: logout logic
+                        onPressed: () async {
+                          final controller = Get.find<SettingsController>();
+                          await controller.logout();
                         },
                         child: const Text('Logout'),
                       ),

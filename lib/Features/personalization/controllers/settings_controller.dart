@@ -1,14 +1,25 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../core/connection/dio_remote.dart';
+import '../../../core/constants/images_strings.dart';
+import '../../../core/utils/popups/full_screen_loader.dart';
 import '../../../core/utils/popups/loaders.dart';
+import '../../../data/services/auth_service.dart';
+import '../../auth/screens/login/login.dart';
 import '../models/user_profile_model.dart';
+import 'package:path/path.dart';
+import 'package:dio/dio.dart' as dio;
 
 
 class SettingsController extends GetxController {
   final Rxn<UserProfile> userProfile = Rxn<UserProfile>();
   final isDiseasesExpanded = false.obs;
   final isMedsExpanded = false.obs;
+  final isUploadingPicture = false.obs;
 
   void toggleDiseasesExpanded() => isDiseasesExpanded.toggle();
   void toggleMedsExpanded() => isMedsExpanded.toggle();
@@ -17,26 +28,74 @@ class SettingsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchUserProfile();
+    // Wait until the first frame is rendered before showing the loader
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      fetchUserProfile();
+    });
   }
 
   Future<void> fetchUserProfile() async {
     try {
-      final dio = DioSingleton().dioInstance;
-      final response = await dio.get('/api/profiles/');
+      RFullScreenLoader.openLoadingDialog(
+        'fetching profile',
+        RImages.loadingAnimation,
+      );
+      final response = await DioSingleton().dioInstance.get('/api/profiles/');
+      userProfile.value = UserProfile.fromJson(response.data);
+    } catch (e) {
+      RLoaders.errorSnackBar(title: "Error", message: e.toString());
+    }finally {
+          RFullScreenLoader.stopLoading();
+      }
+    }
+
+  // function for profile picture update
+  Future<void> updateProfilePicture() async {
+    try {
+
+      final picker = ImagePicker();
+      final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+      if (pickedFile == null) return;
+      isUploadingPicture.value = true;
+
+      final file = File(pickedFile.path);
+      final fileName = basename(file.path);
+
+      final multipartFile = await dio.MultipartFile.fromFile(
+        file.path,
+        filename: fileName,
+      );
+
+      final formData = dio.FormData.fromMap({
+        'photo': multipartFile,
+      });
+
+      final dioClient = DioSingleton().dioInstance;
+      final response = await dioClient.post(
+        '/api/profiles/update/photo/',
+        data: formData,
+      );
+
       if (response.statusCode == 200) {
-        userProfile.value = UserProfile.fromJson(response.data);
+        await fetchUserProfile();
+        RLoaders.successSnackBar(title: "Success", message: "Profile picture updated");
+      } else {
+        RLoaders.errorSnackBar(title: "Error", message: "Failed to update profile picture");
       }
     } catch (e) {
-      RLoaders.errorSnackBar(title: "Failed to load profile", message: e);
+      RLoaders.errorSnackBar(title: "Exception", message: e.toString());
+    } finally {
+      isUploadingPicture.value = false;
     }
   }
+
   Future<void> updatePersonalInfo({
     required String bloodType,
     required List<ChronicDisease> chronicDiseases,
     required List<ChronicMedication> chronicMedications,
   }) async {
     try {
+      RFullScreenLoader.openLoadingDialog("Saving changes...", RImages.loadingAnimation);
       final response = await DioSingleton().dioInstance.put(
         '/api/profiles/update/personal/info/',
         data: {
@@ -55,11 +114,79 @@ class SettingsController extends GetxController {
       );
 
       userProfile.value = UserProfile.fromJson(response.data);
-      Get.snackbar('Success', 'Personal info updated');
     } catch (e) {
-      Get.snackbar('Error', 'Could not update personal info');
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(title: "Error", message: "Could not update personal info");
+    }finally {
+      RFullScreenLoader.stopLoading();
+
+      ///  Only show snackbar *after* loader is dismissed
+      RLoaders.successSnackBar(title: "Updated", message: "Personal info saved");
+    }
+  }
+  Future<void> updateUserInfo({
+    required String firstName,
+    required String lastName,
+    required String username,
+    required String email,
+    required String phoneNumber,
+  }) async {
+    try {
+      RFullScreenLoader.openLoadingDialog("Saving changes...", RImages.loadingAnimation);
+
+      final response = await DioSingleton().dioInstance.put(
+        '/api/profiles/update/user/info/',
+        data: {
+          'first_name': firstName,
+          'last_name': lastName,
+          'username': username,
+          'email': email,
+          'phone_number': phoneNumber,
+        },
+      );
+
+      // Update only the nested user model
+      final updatedUser = UserModelLite.fromJson(response.data);
+      userProfile.value = userProfile.value!.copyWith(user: updatedUser);
+
+
+      RFullScreenLoader.stopLoading();
+      RLoaders.successSnackBar(title: "Success", message: "User info updated");
+
+    } catch (e) {
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(title: "Error", message: "Could not update user info");
     }
   }
 
+  Future<void> logout() async {
+    try {
+      final refreshToken = await AuthService.getRefreshToken();
+      if (refreshToken == null) {
+        throw Exception('No refresh token found');
+      }
 
+      final dio = DioSingleton().dioInstance;
+
+      final response = await dio.post(
+        '/api/auth/logout/',
+        data: {
+          'refresh': refreshToken,
+        },
+      );
+
+      if (response.statusCode == 204 || response.statusCode == 200) {
+        // Logout success: clear all stored data
+        await AuthService.clearAllData();
+
+        // Navigate to login or welcome screen
+        Get.offAll(LoginScreen());
+      } else {
+        Get.snackbar('Logout failed', 'Unexpected server response');
+      }
+    } catch (e) {
+      Get.snackbar('Logout error', e.toString());
+    }
+  }
 }
+

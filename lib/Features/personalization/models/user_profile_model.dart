@@ -59,6 +59,22 @@ class UserModelLite {
       phoneNumber: json['phone_number'],
     );
   }
+  UserModelLite copyWith({
+    String? firstName,
+    String? lastName,
+    String? username,
+    String? email,
+    String? phoneNumber,
+  }) {
+    return UserModelLite(
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      username: username ?? this.username,
+      email: email ?? this.email,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+    );
+  }
+
 }
 
 class UserProfile {
@@ -96,5 +112,16 @@ class UserProfile {
           : [],
     );
   }
+  UserProfile copyWith({UserModelLite? user}) {
+    return UserProfile(
+      id: id,
+      user: user ?? this.user,
+      profilePictures: profilePictures,
+      bloodType: bloodType,
+      chronicDiseases: chronicDiseases,
+      chronicMedications: chronicMedications,
+    );
+  }
+
 
 }
