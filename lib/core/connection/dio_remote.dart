@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../Features/auth/models/token_model.dart';
+import '../../data/services/auth_service.dart';
 import '../constants/api_constants.dart';
 
 class DioSingleton {
@@ -25,20 +26,31 @@ class DioSingleton {
     // Token handling
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
-        const storage = FlutterSecureStorage();
-        final accessToken = await storage.read(key: 'access_token');
-        if (accessToken != null) {
-          options.headers['Authorization'] = 'Bearer $accessToken';
+
+        // Define the auth paths that require a token
+        final protectedAuthPaths = [
+          '/api/auth/logout/',
+          '/api/auth/change_password/',
+        ];
+
+        // Should we include the token?
+        final shouldAttachToken = !options.path.contains('/auth/') ||
+            protectedAuthPaths.any((path) => options.path.contains(path));
+
+        if (shouldAttachToken) {
+          final accessToken = await AuthService.getAccessToken();
+          if (accessToken != null) {
+            options.headers['Authorization'] = 'Bearer $accessToken';
+          }
         }
+
         handler.next(options);
       },
-
       onError: (DioException error, handler) async {
         // If 401 (unauthorized), attempt refresh
         if (error.response?.statusCode == 401) {
           try {
-            const storage = FlutterSecureStorage();
-            final refreshToken = await storage.read(key: 'refresh_token');
+            final refreshToken = await AuthService.getRefreshToken();
 
             if (refreshToken != null) {
               final refreshResponse = await _dio.post(
@@ -49,25 +61,24 @@ class DioSingleton {
               final newAccessToken = refreshResponse.data['access'];
               final newRefreshToken = refreshResponse.data['refresh'];
 
-              // Save new tokens
-              await storage.write(key: 'access_token', value: newAccessToken);
-              await storage.write(key: 'refresh_token', value: newRefreshToken);
+              await AuthService.saveTokenData(Token(
+                accessToken: newAccessToken,
+                refreshToken: newRefreshToken,
+              ));
 
-              // Retry the failed request with new token
-              final options = error.requestOptions;
-              options.headers['Authorization'] = 'Bearer $newAccessToken';
+              final requestOptions = error.requestOptions;
+              requestOptions.headers['Authorization'] =
+                  'Bearer $newAccessToken';
 
-              final clonedRequest = await _dio.fetch(options);
+              final clonedRequest = await _dio.fetch(requestOptions);
               return handler.resolve(clonedRequest);
             }
           } catch (e) {
-            // Token refresh failed (likely expired), clear storage and force logout if needed
-            await const FlutterSecureStorage().deleteAll();
-            // Optionally redirect to login page or show dialog
+            await AuthService.clearAllData();
+            // Optionally: navigate to login or show session expired dialog
           }
         }
 
-        // Pass other errors along
         return handler.next(error);
       },
     ));
