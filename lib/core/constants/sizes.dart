@@ -16,6 +16,7 @@ class RSizes {
 
   // Font sizes
   static const double fontSizeSm = 12.0;
+  static const double fontSizeXSm = 10.0;
   static const double fontSizeMd = 16.0;
   static const double fontSizeLg = 18.0;
   static const double fontSizeXLg = 22.0;

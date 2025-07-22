@@ -3,6 +3,7 @@ import 'package:resqtraining/Features/auth/controllers/signup/signup_controller.
 import '../../Features/auth/controllers/login/login_controller.dart';
 import '../../Features/auth/controllers/password_configuration/forgot_password_controller.dart';
 import '../../Features/auth/controllers/password_configuration/reset_password_controller.dart';
+import '../../Features/home/controllers/news_controller.dart';
 import '../../Features/maps/controllers/map_controller.dart';
 import '../../Features/personalization/controllers/settings_controller.dart';
 import '../../Features/prepare/controllers/first_aid_controller.dart';
@@ -22,6 +23,9 @@ class MainBinding extends Bindings {
     Get.lazyPut<LoginController>(() => LoginController(), fenix: true);
     Get.lazyPut<ForgotPasswordController>(() => ForgotPasswordController(), fenix: true);
     Get.lazyPut<ResetPasswordController>(() => ResetPasswordController(), fenix: true);
+
+    ///home controller
+    Get.lazyPut<NewsController>(() => NewsController(),fenix: true);
 
     /// Safety tips controller
     Get.lazyPut<SafetyTipsController>(() => SafetyTipsController(),fenix: true);

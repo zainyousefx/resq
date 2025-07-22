@@ -39,6 +39,25 @@ class RHelperFunctions {
     }
   }
 
+  Map<String, dynamic> getMagnitudeStyle(double mag) {
+    if (mag < 2.0) {
+      return {'label': 'Micro', 'color': Colors.green.shade400};
+    } else if (mag < 4.0) {
+      return {'label': 'Minor', 'color': Colors.teal[600]};
+    } else if (mag < 5.0) {
+      return {'label': 'Light', 'color': Colors.yellow.shade800};
+    } else if (mag < 6.0) {
+      return {'label': 'Moderate', 'color': Colors.orange};
+    } else if (mag < 7.0) {
+      return {'label': 'Strong', 'color': Colors.deepOrange};
+    } else if (mag < 8.0) {
+      return {'label': 'Major', 'color': Colors.red};
+    } else if (mag < 9.0) {
+      return {'label': 'Great', 'color': Colors.redAccent};
+    } else {
+      return {'label': 'Mega', 'color': Colors.purple};
+    }
+  }
   static void showSnackBar(String message) {
     ScaffoldMessenger.of(Get.context!).showSnackBar(
       SnackBar(content: Text(message)),
