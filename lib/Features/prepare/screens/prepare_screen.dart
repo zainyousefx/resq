@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/Features/prepare/screens/safety_tips_screen/safety_tips_Screen.dart';
-
 import '../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
 import '../../../core/common/widgets/custom_shapes/buttons/card_button.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/constants/text_strings.dart';
 import '../../home/screens/widgets/home_appbar.dart';
 import 'package:get/get.dart';
-
 import 'first_aid_screen/first_aid_screen.dart';
+import 'my_safety/user_search_screen.dart';
 
 class PrepareScreen extends StatelessWidget {
   const PrepareScreen({super.key});
@@ -20,26 +19,29 @@ class PrepareScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ///Appbar
             const RPrimaryHeaderContainer(
-              child  : Column(
+              child: Column(
                 children: [
-                  RHomeAppbar(title: RTexts.prepareAppbarTitle, subtitle: RTexts.prepareAppbarSubTitle, icon: Iconsax.clipboard,),
-                  SizedBox(height: RSizes.spaceBtwSections)
+                  RHomeAppbar(
+                    title: RTexts.prepareAppbarTitle,
+                    subtitle: RTexts.prepareAppbarSubTitle,
+                    icon: Iconsax.clipboard,
+                  ),
+                  SizedBox(height: RSizes.spaceBtwSections),
                 ],
               ),
             ),
-            ///body
-            Padding(padding: const EdgeInsets.all(RSizes.defaultSpace),
+            Padding(
+              padding: const EdgeInsets.all(RSizes.defaultSpace),
               child: Column(
                 children: [
+                  // Buttons
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
                         child: RCardButton(
                           title: "SAFETY TIPS",
-
                           onTap: () => Get.to(() => SafetyTipsView()),
                         ),
                       ),
@@ -52,21 +54,17 @@ class PrepareScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height:RSizes.spaceBtwItems),
-                  RCardButton(
-                    title: "TOOL KIT",
-                    onTap: () {},
-                  ),
-                 const SizedBox(height:RSizes.spaceBtwItems),
-                 const Divider(),
-
+                  const SizedBox(height: RSizes.spaceBtwItems),
+                  RCardButton(title: "TOOL KIT", onTap: () {}),
+                  const SizedBox(height: RSizes.spaceBtwItems),
+                  const SizedBox(height: RSizes.spaceBtwItems),
+                  const SizedBox(height: RSizes.spaceBtwItems),
+                  SearchUserScreen(),
 
                 ],
               ),
-            )
-
-          ]
-          ,
+            ),
+          ],
         ),
       ),
     );
