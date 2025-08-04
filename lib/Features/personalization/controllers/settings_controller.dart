@@ -161,6 +161,8 @@ class SettingsController extends GetxController {
 
   Future<void> logout() async {
     try {
+      RFullScreenLoader.openLoadingDialog("Logging out...", RImages.loadingAnimation);
+
       final refreshToken = await AuthService.getRefreshToken();
       if (refreshToken == null) {
         throw Exception('No refresh token found');
@@ -178,15 +180,81 @@ class SettingsController extends GetxController {
       if (response.statusCode == 204 || response.statusCode == 200) {
         // Logout success: clear all stored data
         await AuthService.clearAllData();
+        RFullScreenLoader.stopLoading();
 
         // Navigate to login or welcome screen
         Get.offAll(LoginScreen());
+        RLoaders.successSnackBar(
+          title: 'Logged Out',
+          message: 'You have been successfully logged out.',
+        );
       } else {
-        Get.snackbar('Logout failed', 'Unexpected server response');
+        RFullScreenLoader.stopLoading();
+        RLoaders.errorSnackBar(
+          title: 'Logout Failed',
+          message: 'Unexpected server response',
+        );
       }
     } catch (e) {
-      Get.snackbar('Logout error', e.toString());
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(
+        title: 'Logout Error',
+        message: e.toString(),
+      );
     }
   }
+  Future<void> deactivateAccount() async {
+    try {
+      RFullScreenLoader.openLoadingDialog("Deactivating account...", RImages.loadingAnimation);
+
+      final response = await DioSingleton().dioInstance.put(
+        '/api/profiles/deactivate/',
+      );
+
+      RFullScreenLoader.stopLoading();
+
+      if (response.statusCode == 200) {
+        RLoaders.successSnackBar(title: "Account Deactivated", message: "Your account has been deactivated.");
+
+        // Optionally clear user data and redirect to login
+        await AuthService.clearAllData();
+        Get.offAll(LoginScreen());
+      } else {
+        RLoaders.errorSnackBar(
+          title: "Failed",
+          message: "Could not deactivate account. Please try again.",
+        );
+      }
+    } catch (e) {
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(title: "Error", message: e.toString());
+    }
+  }
+  Future<void> deleteAccount() async {
+    try {
+      RFullScreenLoader.openLoadingDialog("Deleting account...",  RImages.loadingAnimation);
+
+      await DioSingleton().dioInstance.delete('/api/profiles/delete/');
+
+      RFullScreenLoader.stopLoading();
+
+      // Clear secure storage, logout, or redirect to login screen
+      await AuthService.clearAllData();
+      Get.offAllNamed('/login');
+
+      RLoaders.successSnackBar(
+        title: 'Deleted',
+        message: 'Your account has been deleted.',
+      );
+    } catch (e) {
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(
+        title: 'Error',
+        message: 'Failed to delete account.',
+      );
+    }
+  }
+
+
 }
 

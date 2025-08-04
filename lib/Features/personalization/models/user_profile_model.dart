@@ -80,7 +80,7 @@ class UserModelLite {
 class UserProfile {
   final String id;
   final UserModelLite user;
-  final List<String> profilePictures;
+  final String profilePicture;
   final String bloodType;
   final List<ChronicDisease> chronicDiseases;
   final List<ChronicMedication> chronicMedications;
@@ -88,7 +88,7 @@ class UserProfile {
   UserProfile({
     required this.id,
     required this.user,
-    required this.profilePictures,
+    required this.profilePicture,
     required this.bloodType,
     required this.chronicDiseases,
     required this.chronicMedications,
@@ -98,7 +98,7 @@ class UserProfile {
     return UserProfile(
       id: json['id'],
       user: UserModelLite.fromJson(json['user']),
-      profilePictures: List<String>.from(json['profile_pictures'] ?? []),
+      profilePicture: json['photo_url'],
       bloodType: json['blood_type'] ?? 'Unknown',
       chronicDiseases: (json['chronic_diseases'] != null)
           ? (json['chronic_diseases'] as List)
@@ -116,7 +116,7 @@ class UserProfile {
     return UserProfile(
       id: id,
       user: user ?? this.user,
-      profilePictures: profilePictures,
+      profilePicture: profilePicture,
       bloodType: bloodType,
       chronicDiseases: chronicDiseases,
       chronicMedications: chronicMedications,

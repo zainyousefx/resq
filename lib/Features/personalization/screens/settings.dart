@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/Features/personalization/screens/edit_user_info_screen.dart';
+import 'package:resqtraining/Features/personalization/screens/widgets/outlined_button.dart';
 
 import '../../../../core/common/widgets/appbar/appbar.dart';
 import '../../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
@@ -9,12 +10,10 @@ import '../../../../core/common/widgets/list_tiles/expandable_tile.dart';
 import '../../../../core/common/widgets/list_tiles/user_profile_tile.dart';
 import '../../../../core/common/widgets/list_tiles/settings_menu_tile.dart';
 import '../../../../core/common/widgets/texts/section_heading.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
 import '../controllers/settings_controller.dart';
 import 'edit_personal_info_screen.dart';
-
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -45,19 +44,18 @@ class SettingsScreen extends StatelessWidget {
                             .apply(color: RColors.white),
                       ),
                     ),
-        RUserProfileTile(
-        onImageTap: controller.isUploadingPicture.value
-        ? () {}  // disable tap during upload
-            : () async {
-        await controller.updateProfilePicture();
-        },
-        name: "${profile.user.firstName} ${profile.user.lastName}",
-        email: profile.user.email,
-        imageUrl: profile.profilePictures.isNotEmpty
-        ? '$imagesAPI${profile.profilePictures.first}'
-            : '$imagesAPI/media/profile/default_profile.jpg',
-        isLoading: controller.isUploadingPicture.value,
-        ),
+                    RUserProfileTile(
+                      onImageTap: controller.isUploadingPicture.value
+                          ? () {} // disable tap during upload
+                          : () async {
+                              await controller.updateProfilePicture();
+                            },
+                      name:
+                          "${profile.user.firstName} ${profile.user.lastName}",
+                      email: profile.user.email,
+                      imageUrl: profile.profilePicture,
+                      isLoading: controller.isUploadingPicture.value,
+                    ),
                     const SizedBox(height: RSizes.spaceBtwSections),
                   ],
                 ),
@@ -66,9 +64,11 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(RSizes.defaultSpace),
                 child: Column(
                   children: [
-                     RSectionHeading(title: 'USER INFO', onPressed: () {
-                      Get.to(() => EditUserInfoScreen());
-                    } ),
+                    RSectionHeading(
+                        title: 'USER INFO',
+                        onPressed: () {
+                          Get.to(() => EditUserInfoScreen());
+                        }),
                     const SizedBox(height: RSizes.spaceBtwItems),
                     RSettingsMenuTile(
                       icon: Iconsax.user,
@@ -85,13 +85,14 @@ class SettingsScreen extends StatelessWidget {
                       title: 'Phone Number',
                       subTitle: profile.user.phoneNumber,
                     ),
-                    const Divider(),
 
                     const SizedBox(height: RSizes.spaceBtwSections),
 
-                     RSectionHeading(title: 'PERSONAL INFO', onPressed: () {
-                      Get.to(() => EditPersonalInfoScreen());
-                    } ),
+                    RSectionHeading(
+                        title: 'PERSONAL INFO',
+                        onPressed: () {
+                          Get.to(() => EditPersonalInfoScreen());
+                        }),
                     const SizedBox(height: RSizes.spaceBtwItems),
 
                     RSettingsMenuTile(
@@ -107,7 +108,7 @@ class SettingsScreen extends StatelessWidget {
                       controller: controller.isDiseasesExpanded,
                       items: profile.chronicDiseases,
                       formatItem: (item) =>
-                      '${item.name} (Diagnosed: ${item.diagnosedYear})',
+                          '${item.name} (Diagnosed: ${item.diagnosedYear})',
                     ),
 
                     // Expandable chronic medications
@@ -117,52 +118,91 @@ class SettingsScreen extends StatelessWidget {
                       controller: controller.isMedsExpanded,
                       items: profile.chronicMedications,
                       formatItem: (item) =>
-                      '${item.name} (${item.dosage}, ${item.frequency})',
+                          '${item.name} (${item.dosage}, ${item.frequency})',
                     ),
-                    const Divider(),
+
 
                     const SizedBox(height: RSizes.spaceBtwSections),
 
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        onPressed: () async {
-                          final controller = Get.find<SettingsController>();
-                          await controller.logout();
-                        },
-                        child: const Text('Logout'),
-                      ),
+                    RSettingButton(
+                      onPressed: () async {
+                        final SettingsController controller = Get.find();
+                        await controller.logout();
+                      },
+                      icon: Iconsax.logout_1,
+                      title: 'Logout',
+                      subtitle: 'Sign out of your account',
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? RColors.white
+                          : RColors.black,
                     ),
-                    const SizedBox(height: RSizes.spaceBtwSections),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          // TODO: change password logic
-                        },
-                        child: const Text('Change Password'),
-                      ),
+                    const SizedBox(height: RSizes.spaceBtwItems),
+                    RSettingButton(
+                      onPressed: ()  {},
+                      icon: Icons.key,
+                      title: 'Change Password',
+                      subtitle: 'update your security credentials',
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? RColors.white
+                          : RColors.black,
                     ),
-                    const SizedBox(height: RSizes.spaceBtwSections),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          // TODO: deactivate account logic
-                        },
-                        child: const Text('Deactivate Account'),
-                      ),
+
+
+                    const SizedBox(height: RSizes.spaceBtwItems),
+                    RSettingButton(
+                      onPressed: () {
+                        Get.defaultDialog(
+                          radius: 10,
+                          barrierDismissible: false,
+                          title: "Are you sure?",
+                          titleStyle: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
+                          middleText: "This will deactivate your account temporarily.",
+                          middleTextStyle: const TextStyle(color: Colors.white),
+                          backgroundColor: Colors.black,
+                          textConfirm: "Yes",
+                          textCancel: "Cancel",
+                          confirmTextColor: Colors.white,
+                          cancelTextColor: Colors.orange,
+                          buttonColor: Colors.orange, // This colors the confirm button
+                          onConfirm: () {
+                            Get.back();
+                            Get.find<SettingsController>().deactivateAccount();
+                          },
+                        );
+
+                      },
+                      icon: Icons.person_off,
+                      title: 'Deactivate Account',
+                      subtitle: 'Temporarily disable your account',
+                      color: Colors.orange,
                     ),
-                    const SizedBox(height: RSizes.spaceBtwSections),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          // TODO: delete account logic
+                    const SizedBox(height: RSizes.spaceBtwItems),
+                  RSettingButton(
+                    onPressed: () {
+                      Get.defaultDialog(
+                        radius: 10,
+                        barrierDismissible: false,
+                        title: "Are you sure?",
+                        titleStyle: const TextStyle(color: RColors.primary, fontWeight: FontWeight.bold),
+                        middleText: "This will permanently delete your account. This action cannot be undone.",
+                        backgroundColor: Colors.black,
+                        textConfirm: "Delete",
+                        textCancel: "Cancel",
+                        confirmTextColor: Colors.black,
+                        cancelTextColor: RColors.primary,
+                        buttonColor: RColors.primary,
+                        onConfirm: () {
+                          Get.back();
+                          Get.find<SettingsController>().deleteAccount();
                         },
-                        child: const Text('Delete Account'),
-                      ),
-                    ),
+                      );
+                    },
+                    icon: Icons.delete_forever,
+                    title: 'Delete Account',
+                    subtitle: 'Permanently remove your account',
+                    color: RColors.primary,
+                  ),
+                    const SizedBox(height: RSizes.spaceBtwItems),
                   ],
                 ),
               ),
