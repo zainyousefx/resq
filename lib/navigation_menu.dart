@@ -7,6 +7,7 @@ import 'package:resqtraining/core/utils/helpers/helper_functions.dart';
 import 'Features/home/screens/home.dart';
 import 'Features/maps/screens/map_screen.dart';
 import 'Features/personalization/screens/settings.dart';
+import 'Features/prepare/controllers/search_controller.dart';
 import 'Features/prepare/screens/prepare_screen.dart';
 
 class NavigationMenu extends StatelessWidget {
@@ -22,9 +23,9 @@ class NavigationMenu extends StatelessWidget {
           () => NavigationBar(
             height: 80,
             elevation: 0,
-            selectedIndex: controller.selectedIndex.value,
+            selectedIndex: controller.selectedIndex,
             onDestinationSelected: (index) =>
-                controller.selectedIndex.value = index,
+                controller.selectedIndex = index,
             backgroundColor: darkMode ? RColors.black : Colors.white,
             indicatorColor: darkMode
                 ? RColors.white.withOpacity(0.1)
@@ -39,17 +40,41 @@ class NavigationMenu extends StatelessWidget {
             ],
           ),
         ),
-        body: Obx(() => controller.screens[controller.selectedIndex.value]));
+        body: Obx(() => controller.screens[controller.selectedIndex]));
   }
 }
 
 class NavigationController extends GetxController {
-  final Rx<int> selectedIndex = 0.obs;
+  final Rx<int> _selectedIndex = 0.obs;
 
+  int get selectedIndex => _selectedIndex.value;
+
+  set selectedIndex(int index) {
+    // If leaving Prepare tab (index 1), delete UserSearchController
+    if (_selectedIndex.value == 1 && index != 1) {
+      if (Get.isRegistered<UserSearchController>()) {
+        Get.delete<UserSearchController>();
+      }
+    }
+
+    // If entering Prepare tab, instantiate UserSearchController if not exists
+    if (index == 1) {
+      if (!Get.isRegistered<UserSearchController>()) {
+        Get.lazyPut<UserSearchController>(() => UserSearchController());
+      }
+    }
+
+    _selectedIndex.value = index;
+  }
+
+  // Observable so UI can react
+  Rx<int> get selectedIndexRx => _selectedIndex;
+
+  // Your screens list remains the same
   final screens = [
     const HomeScreen(),
     const PrepareScreen(),
     const MapScreen(),
-    const SettingsScreen()
+    const SettingsScreen(),
   ];
 }
