@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:resqtraining/core/constants/colors.dart';
 import 'package:resqtraining/core/utils/device/device_utility.dart';
 
 import '../../../constants/sizes.dart';

@@ -15,7 +15,7 @@ class OnBoardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(OnBoardingController());
+    final OnBoardingController controller = Get.find();
 
     return Scaffold(
       body: Stack(
