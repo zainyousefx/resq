@@ -6,6 +6,7 @@ import '../../../core/common/widgets/custom_shapes/Containers/primary_header_con
 import '../../../core/constants/sizes.dart';
 import '../../../core/constants/text_strings.dart';
 import '../controllers/news_controller.dart';
+import 'SOS_screen.dart';
 import 'widgets/home_appbar.dart';
 import 'widgets/news_card.dart';
 
@@ -113,14 +114,16 @@ class HomeScreen extends StatelessWidget {
               child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Text('Recent Activity',style: Theme.of(context).textTheme.headlineSmall),
-                      Text(
-                        ' (${controller.filteredList.length})',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      )
-                    ],
+                  Flexible(
+                    child: Row(
+                      children: [
+                        Text('Recent Activity',style: Theme.of(context).textTheme.headlineSmall),
+                        Text(
+                          ' (${controller.filteredList.length})',
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        )
+                      ],
+                    ),
                   ),
 
                   TextButton.icon(
@@ -140,7 +143,7 @@ class HomeScreen extends StatelessWidget {
               const Center(
                   child: Padding(
                 padding: EdgeInsets.all(20),
-                child: CircularProgressIndicator(),
+                child: CircularProgressIndicator(color: RColors.primary,),
               )),
             if (!controller.isLoading.value && controller.filteredList.isEmpty)
               const Center(
@@ -155,6 +158,14 @@ class HomeScreen extends StatelessWidget {
           ],
         );
       }),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Get.to(() => const SosScreen());
+          },
+          backgroundColor: RColors.primary,
+          child: Icon(Icons.sos,size: RSizes.iconLg),
+        ),
+
     );
   }
 }

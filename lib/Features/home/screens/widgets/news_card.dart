@@ -34,7 +34,7 @@ class NewsCard extends StatelessWidget {
                     children: [
                       Text(
                         news.title,
-                        style: Theme.of(context).textTheme.titleMedium,
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       const SizedBox(height: RSizes.sm),
                       Text(
