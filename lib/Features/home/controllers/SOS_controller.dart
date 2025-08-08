@@ -58,10 +58,12 @@ class SosController extends GetxController {
         await ws.connect("$token", "wss://resq-zqbn.onrender.com/ws/alerts/location/");
       }
 
+
+
       // Prepare the data
       final payload = {
-        "lat": double.parse(location.latitude.toStringAsFixed(7)),
-        "lon": double.parse(location.longitude.toStringAsFixed(7)),
+        "lat": location.latitude.toStringAsFixed(4),
+        "lon": location.longitude.toStringAsFixed(4),
         "anonymous": isAnonymous.value,
         "emergency_type": selectedTypes.toList(),
       };

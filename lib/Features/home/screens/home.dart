@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/core/constants/colors.dart';
 import '../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
+import '../../../core/connection/fierbase_notifications.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/constants/text_strings.dart';
 import '../controllers/news_controller.dart';
@@ -12,6 +13,7 @@ import 'widgets/news_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
 
   @override
   Widget build(BuildContext context) {

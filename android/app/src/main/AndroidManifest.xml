@@ -2,10 +2,23 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
-        android:label="resqtraining"
+        android:label="ResQ"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+
+        <!-- For Background Tracking -->
+
+        <!-- <service
+            android:name="com.baseflow.geolocator.location.ForegroundNotificationService"
+            android:foregroundServiceType="location|dataSync" /> -->
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBU4oaVIB11p2jmlC7_tJyKN98JU-B5XHU" />
