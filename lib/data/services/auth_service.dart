@@ -14,7 +14,7 @@ class AuthService {
 
   // Save user data (as JSON string)
   static Future<void> saveUserData(UserModel user) async {
-    final userJson = jsonEncode(user.toJson());  // <-- encode properly
+    final userJson = jsonEncode(user.toJson());
     await _storage.write(key: _userKey, value: userJson);
   }
 
@@ -24,10 +24,9 @@ class AuthService {
     if (userStr == null) return null;
 
     try {
-      final Map<String, dynamic> userMap = jsonDecode(userStr);  // <-- decode properly
+      final Map<String, dynamic> userMap = jsonDecode(userStr);
       return UserModel.fromJson(userMap);
     } catch (e) {
-      print('Error decoding user JSON: $e');
       return null;
     }
   }

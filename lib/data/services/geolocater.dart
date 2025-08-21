@@ -112,7 +112,7 @@ abstract class GeolocatorService {
     required BuildContext context,
     void Function(Position)? onData,
     LocationAccuracy accuracy = LocationAccuracy.bestForNavigation,
-    int distanceFilter = 50,
+    int distanceFilter = 10,
   }) async {
     String result = await requestAlwaysLocation(context);
 
@@ -124,7 +124,7 @@ abstract class GeolocatorService {
       foregroundNotificationConfig: ForegroundNotificationConfig(
         enableWakeLock: true,
         notificationTitle: "Location fetching in background",
-        notificationText: "Your Currect Location is listened in background",
+        notificationText: "Your Current Location is listened in background",
       ),
       distanceFilter: distanceFilter,
     );

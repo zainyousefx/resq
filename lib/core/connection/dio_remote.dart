@@ -30,7 +30,8 @@ class DioSingleton {
         // Define the auth paths that require a token
         final protectedAuthPaths = [
           '/api/auth/logout/',
-          '/api/auth/change_password/',
+          '/api/auth/password/change/',
+          '/api/auth/audit/'
         ];
 
         // Should we include the token?
