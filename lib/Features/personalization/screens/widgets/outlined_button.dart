@@ -50,29 +50,31 @@ class RSettingButton extends StatelessWidget {
 
             const SizedBox(width: 12),
 
-            // Title & subtitle
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: RSizes.fontSizeLg,
-                    color: color,
+            // Wrap Column with Expanded to prevent overflow and enable wrapping
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: RSizes.fontSizeLg,
+                      color: color,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: RSizes.fontSizeXMd,
-                    color: RColors.darkGrey,
+                  const SizedBox(height: 7),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: RSizes.fontSizeXMd,
+                      color: RColors.darkGrey,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
 
-            const Spacer(),
+            const SizedBox(width: 12), // Optional: add some space before trailing
 
             // show a dot if no widget is given in the trailing
             trailing ??
@@ -86,6 +88,7 @@ class RSettingButton extends StatelessWidget {
                 ),
           ],
         ),
+
       ),
     );
   }
