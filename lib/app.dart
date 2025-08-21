@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'Features/auth/screens/onboarding/onboarding.dart';
-
+import 'package:resqtraining/Features/splash/splash_screen.dart';
 import 'core/binding/main_binding.dart';
 import 'core/connection/fierbase_notifications.dart';
 import 'core/utils/theme/theme.dart';
@@ -37,7 +36,7 @@ class _AppState extends State<App> {
       themeMode: ThemeMode.system,
       theme: RAppTheme.lightTheme,
       darkTheme: RAppTheme.darkTheme,
-      home:const OnBoardingScreen(),
+      home:const DeciderScreen(),
 
     );
   }
