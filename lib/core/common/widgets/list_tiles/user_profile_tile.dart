@@ -9,10 +9,12 @@ class RUserProfileTile extends StatelessWidget {
     required this.name,
     required this.email,
     required this.imageUrl,
+    required this.onDeleteTap,
     this.isLoading = false,
   });
 
   final VoidCallback onImageTap;
+  final VoidCallback onDeleteTap;
   final String name;
   final String email;
   final String imageUrl;
@@ -32,8 +34,8 @@ class RUserProfileTile extends StatelessWidget {
                   child: Image.network(
                     imageUrl,
                     fit: BoxFit.cover,
-                    width: 50,
-                    height: 50,
+                    width: 55,
+                    height: 55,
                   ),
                 ),
               ),
@@ -41,19 +43,42 @@ class RUserProfileTile extends StatelessWidget {
             Positioned(
               bottom: 0,
               right: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.black54,
-                ),
-                padding: const EdgeInsets.all(4),
-                child: const Icon(
-                  Icons.camera_alt,
-                  size: 14,
-                  color: Colors.white,
+              child: GestureDetector(
+                onTap: onImageTap,
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.black54,
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: const Icon(
+                    Icons.camera_alt,
+                    size: 14,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: GestureDetector(
+                onTap: onDeleteTap,
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.redAccent.withOpacity(0.8),
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: const Icon(
+                    Icons.delete_forever,
+                    size: 16,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+
             if (isLoading) // <-- only show after picking + during upload
               Positioned.fill(
                 child: Container(
