@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -20,6 +22,9 @@ class SettingsController extends GetxController {
   final isDiseasesExpanded = false.obs;
   final isMedsExpanded = false.obs;
   final isUploadingPicture = false.obs;
+  var isTrackingLocation = false.obs;
+  var lastKnownPosition = Rxn<Position>();
+
 
   void toggleDiseasesExpanded() => isDiseasesExpanded.toggle();
   void toggleMedsExpanded() => isMedsExpanded.toggle();
@@ -48,6 +53,22 @@ class SettingsController extends GetxController {
           RFullScreenLoader.stopLoading();
       }
     }
+
+  Future<void> sendLocationToServer(double lat, double lon) async {
+    try {
+      await DioSingleton().dioInstance.post(
+        '/api/maps/location/track/',
+        data: {
+          "lat": lat.toStringAsFixed(4),
+          "lon": lon.toStringAsFixed(4),
+        },
+      );
+      print("Location sent: $lat, $lon");
+    } catch (e) {
+      print("Failed to send location: $e");
+    }
+  }
+
 
   // function for profile picture update
   Future<void> updateProfilePicture() async {
@@ -84,6 +105,31 @@ class SettingsController extends GetxController {
       }
     } catch (e) {
       RLoaders.errorSnackBar(title: "Exception", message: e.toString());
+    } finally {
+      isUploadingPicture.value = false;
+    }
+  }
+
+
+  Future<void> deleteProfilePicture() async {
+    try {
+      isUploadingPicture.value = true;
+      RFullScreenLoader.openLoadingDialog("Deleting profile picture...", RImages.loadingAnimation);
+
+      final response = await DioSingleton().dioInstance.delete('/api/profiles/delete/photo/');
+
+      RFullScreenLoader.stopLoading();
+
+      if (response.statusCode == 204 || response.statusCode == 200) {
+        // Refresh profile to update UI
+        await fetchUserProfile();
+        RLoaders.successSnackBar(title: "Deleted", message: "Profile picture deleted successfully.");
+      } else {
+        RLoaders.errorSnackBar(title: "Error", message: "Failed to delete profile picture.");
+      }
+    } catch (e) {
+      RFullScreenLoader.stopLoading();
+      RLoaders.errorSnackBar(title: "Error", message: e.toString());
     } finally {
       isUploadingPicture.value = false;
     }

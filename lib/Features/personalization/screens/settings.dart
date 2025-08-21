@@ -12,7 +12,10 @@ import '../../../../core/common/widgets/list_tiles/settings_menu_tile.dart';
 import '../../../../core/common/widgets/texts/section_heading.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
+import '../../../data/services/geolocater.dart';
 import '../controllers/settings_controller.dart';
+import 'audit_screen.dart';
+import 'change_password/change_password_screen.dart';
 import 'edit_personal_info_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -49,7 +52,11 @@ class SettingsScreen extends StatelessWidget {
                           ? () {} // disable tap during upload
                           : () async {
                               await controller.updateProfilePicture();
-                            },
+                            },onDeleteTap: controller.isUploadingPicture.value
+                        ? () {}
+                        : () async {
+                      await controller.deleteProfilePicture();
+                    },
                       name:
                           "${profile.user.firstName} ${profile.user.lastName}",
                       email: profile.user.email,
@@ -120,9 +127,50 @@ class SettingsScreen extends StatelessWidget {
                       formatItem: (item) =>
                           '${item.name} (${item.dosage}, ${item.frequency})',
                     ),
-
-
                     const SizedBox(height: RSizes.spaceBtwSections),
+                    RSettingButton(
+                      icon: Iconsax.location,
+                      title: 'Location Tracking',
+                      subtitle: controller.isTrackingLocation.value
+                          ? 'Tracking is ON'
+                          : 'Tracking is OFF',
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? RColors.white
+                          : RColors.black,
+                      trailing: Obx(() => Switch(
+                        value: controller.isTrackingLocation.value,
+                        onChanged: (value) async {
+                          controller.isTrackingLocation.value = value;
+
+                          if (value) {
+                            // Start tracking
+                            await GeolocatorService.startTracking(
+                              context: context,
+                              onData: (position) async {
+                                controller.lastKnownPosition.value = position;
+                                // Send location to server
+                                await controller.sendLocationToServer(
+                                  position.latitude,
+                                  position.longitude,
+                                );
+                              },
+                            );
+                          } else {
+                            // Stop tracking
+                            GeolocatorService.stopTracking();
+                          }
+                        },
+                      )),
+                      onPressed: () {
+                        // Optional: toggle when button itself is tapped
+                        controller.isTrackingLocation.value =
+                        !controller.isTrackingLocation.value;
+                      },
+                    ),
+
+                    const SizedBox(height: RSizes.spaceBtwItems),
+
+
 
                     RSettingButton(
                       onPressed: () async {
@@ -138,7 +186,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: RSizes.spaceBtwItems),
                     RSettingButton(
-                      onPressed: ()  {},
+                      onPressed:() => Get.to(() => const ChangePasswordScreen()),
                       icon: Icons.key,
                       title: 'Change Password',
                       subtitle: 'update your security credentials',
@@ -203,6 +251,14 @@ class SettingsScreen extends StatelessWidget {
                     color: RColors.primary,
                   ),
                     const SizedBox(height: RSizes.spaceBtwItems),
+                    RSettingButton(
+                      onPressed: () => Get.to(() => const AuditScreen()),
+                      icon: Iconsax.document_text,
+                      title: 'My Audits',
+                      subtitle: 'View your account activity',
+                      color: Colors.blue,
+                    ),
+
                   ],
                 ),
               ),
