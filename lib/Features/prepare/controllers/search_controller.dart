@@ -6,6 +6,7 @@ import '../models/user_search_model.dart';
 
 class UserSearchController extends GetxController {
   var isLoading = false.obs;
+  var isLoadingButton = false.obs;
   var searchResults = <UserSearchModel>[].obs;
   final RxSet<int> trustedIds = <int>{}.obs;
   var trustedContacts = <MarkedUserModel>[].obs;
@@ -16,13 +17,13 @@ class UserSearchController extends GetxController {
     super.onClose();
   }
   Future<void> markSafe() async {
-    isLoading.value = true;
+    isLoadingButton.value = true;
 
     try {
       await DioSingleton().dioInstance.put(
-        '/api/profiles/mark/safe/',
+        '/api/profiles/mark/status/',
         data: {
-          "is_marked_safe": true,
+          "status" : "Safe"
         },
       );
 
@@ -30,7 +31,7 @@ class UserSearchController extends GetxController {
     } catch (e) {
       RLoaders.errorSnackBar(title: 'Error', message: 'Failed to mark as safe.');
     } finally {
-      isLoading.value = false;
+      isLoadingButton.value = false;
     }
   }
 

@@ -3,19 +3,22 @@ import 'package:resqtraining/Features/prepare/models/user_search_model.dart';
 class MarkedUserModel {
   final UserSearchModel user;
   final String photoUrl;
-  final bool isMarkedSafe;
+  final String status;
+  final String location;
 
-  MarkedUserModel({
+  MarkedUserModel( {
     required this.user,
     required this.photoUrl,
-    required this.isMarkedSafe,
+    required this.status,
+    required this.location
   });
 
   factory MarkedUserModel.fromJson(Map<String, dynamic> json) {
     return MarkedUserModel(
-      user: UserSearchModel.fromJson(json['user']),
+      user: UserSearchModel.fromJson(json),
       photoUrl: json['photo_url'] ?? '',
-      isMarkedSafe: json['is_marked_safe'] ?? false,
+      status: json['status']?.toString() ?? 'UnSafe',
+      location: json['last_location']?.toString() ?? 'Unknown'
     );
   }
 }

@@ -1,25 +1,33 @@
 class UserSearchModel {
-  final int id;
+  final int id; // This will be the user's ID (from "user" object)
   final String firstName;
   final String lastName;
   final String username;
-  final String email;
-  final String phoneNumber;
+  final String lastSeen;
+  final String location;
+  final bool online;
+
   final String role;
+  final String photoUrl; // Optional: for the "photo_url" field
 
   UserSearchModel({
     required this.id,
     required this.firstName,
     required this.lastName,
     required this.username,
-    required this.email,
-    required this.phoneNumber,
+    required this.lastSeen,
+    required this.location,
+    required this.online,
+
     required this.role,
+    required this.photoUrl,
   });
 
   factory UserSearchModel.fromJson(Map<String, dynamic> json) {
-    final rawRole = (json['role'] != null && json['role'].isNotEmpty)
-        ? json['role'][0]
+    final user = json['user'] ?? {};
+
+    final rawRole = (user['role'] != null && user['role'].isNotEmpty)
+        ? user['role'][0]
         : '';
 
     final mappedRole = rawRole == 'emergency'
@@ -29,13 +37,15 @@ class UserSearchModel {
         : '';
 
     return UserSearchModel(
-      id: json['id'],
-      firstName: json['first_name'] ?? '',
-      lastName: json['last_name'] ?? '',
-      username: json['username'] ?? '',
-      email: json['email'] ?? '',
-      phoneNumber: json['phone_number'] ?? '',
+      id: user['id'] ?? 0,
+      firstName: user['first_name'] ?? '',
+      lastName: user['last_name'] ?? '',
+      username: user['username'] ?? '',
+      lastSeen: user['last_seen'] ?? '',
+      location: json['last_location']?.toString()?? 'Unknown',
+      online: user['is_online'] ?? false,
       role: mappedRole,
+      photoUrl: json['photo_url'] ?? '',
     );
   }
 }

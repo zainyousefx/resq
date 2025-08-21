@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/Features/personalization/screens/widgets/outlined_button.dart';
 import 'package:resqtraining/Features/prepare/screens/my_safety/trusted_contacts_screen.dart';
 import '../../../../../core/constants/colors.dart';
@@ -34,10 +33,23 @@ class SearchUserScreen extends StatelessWidget {
         ),
         SizedBox(
           width: double.infinity,
-          child: ElevatedButton(
-            onPressed: controller.markSafe,
-            child: const Text("Mark Yourself Safe"),
-          ),
+          child: Obx(() {
+            return ElevatedButton(
+              onPressed: controller.isLoadingButton.value
+                  ? () {} // do nothing when already loading
+                  : controller.markSafe,
+              child: controller.isLoadingButton.value
+                  ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                ),
+              )
+                  : const Text("Mark Yourself Safe"),
+            );
+          }),
         ),
         SizedBox(
           height: RSizes.spaceBtwSections,
@@ -106,8 +118,10 @@ class SearchUserScreen extends StatelessWidget {
                       userName: user.username,
                       fullName: '${user.firstName} ${user.lastName}',
                       role: user.role,
-                      email: user.email,
-                      phone: user.phoneNumber,
+                      lastSeen : user.lastSeen,
+                      location:user.location,
+                      online: user.online,
+                      photoUrl: user.photoUrl,
                       isLoading: controller.loadingUserIds.contains(user.id),
                       onTrailingPressed: () async {
                         await controller.addToTrustedContacts(user.id);
