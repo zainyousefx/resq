@@ -1,20 +1,90 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:resqtraining/Features/home/screens/reports_screen.dart';
 import '../../../core/constants/colors.dart';
+import '../../../core/constants/sizes.dart';
+import '../../../core/constants/text_strings.dart';
 import '../controllers/SOS_controller.dart';
 
 
+// Map each emergency type to an icon + color
+final Map<String, Map<String, dynamic>> emergencyIcons = {
+  "Fire Aftershock": {
+    "icon": Iconsax.danger,
+    "color": Colors.red,
+  },
+  "Medical Emergency": {
+    "icon": Icons.medical_services_sharp,
+    "color": Colors.blue,
+  },
+  "Collapsed Building": {
+    "icon": Iconsax.buildings,
+    "color": Colors.orange,
+  },
+  "Missing Person": {
+    "icon": Iconsax.search_normal,
+    "color": Colors.purple,
+  },
+  "Safe": {
+    "icon": Icons.shield,
+    "color": Colors.green,
+  },
+  "Trapped":{
+    "icon": Iconsax.location,
+    "color": Colors.orangeAccent,
+  },
+  // default fallback
+  "default": {
+    "icon": Iconsax.warning_2,
+    "color": RColors.primary,
+  }
+};
 
 class SosScreen extends StatelessWidget {
   const SosScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final SosController controller = Get.put(SosController());
+    final SosController controller = Get.find();
+    bool disabledCondition(String type) {
+      final selected = controller.selectedTypes;
+
+      // If "Safe" is selected, disable all other options
+      if (selected.contains("Safe") && type != "Safe") return true;
+
+      // If another option is selected, disable "Safe"
+      if (type == "Safe" && selected.isNotEmpty && !selected.contains("Safe")) {
+        return true;
+      }
+
+      return false;
+    }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('SOS Assistance')),
+      appBar: AppBar(title: const Text('Emergency Report'), actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 12.0),
+          child: ElevatedButton.icon(
+            onPressed: () {
+              Get.to(() => const ReportsScreen());
+            },
+            icon: const Icon(Iconsax.document, size: 18),
+            label: const Text(
+              "My Reports",
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: RColors.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(RSizes.buttonRadius),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 10)
+            ),
+          ),
+        ),
+      ],),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator(color: RColors.primary,));
@@ -25,18 +95,30 @@ class SosScreen extends StatelessWidget {
           child: Column(
             children: [
               const Text(
-                'Select Emergency Type(s)',
+                'Select all emergency types that apply to your situation',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 20),
-              Row(
-                children: [
-                  Icon(Iconsax.warning_2),
-                  SizedBox(width: 10),
-                  Expanded(
-                      child: Text(
-                          'You can not delete or edit your report after sending it!'))
-                ],
+              Container(padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: RColors.primary.withAlpha((0.4 * 255).round()), // soft red background
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: RColors.primary, width: 0.3),
+                ),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Iconsax.warning_2),
+                    SizedBox(width: 10),
+                    Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Important Notice',style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold)),
+                            SizedBox(height: 7),
+                            Text(RTexts.noticeBody),
+                          ],
+                        ))
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
               Expanded(
@@ -48,26 +130,61 @@ class SosScreen extends StatelessWidget {
                     controller.selectedTypes.contains(item.emergencyType);
 
                     return Card(
-                      elevation: 3,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      margin: const EdgeInsets.symmetric(vertical: 8),
-                      child: CheckboxListTile(
-                        value: isChecked,
-                        onChanged: (_) =>
-                            controller.toggleSelection(item.emergencyType),
-                        title: Text(item.emergencyType,
-                            style: TextStyle(
-                              color: item.emergencyType == 'Safe'
-                                  ? Colors.green
-                                  : RColors.primary,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            )),
-                        subtitle: Text(item.description),
-                      ),
-                    );
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                (emergencyIcons[item.emergencyType]?["color"] ??
+                                    emergencyIcons["default"]!["color"])
+                                    .withOpacity(0.15),
+                                (emergencyIcons[item.emergencyType]?["color"] ??
+                                    emergencyIcons["default"]!["color"])
+                                    .withOpacity(0.35),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: CheckboxListTile(
+                            value: isChecked,
+                            onChanged:
+                            disabledCondition(item.emergencyType)
+                                ? null
+                                : (val) => controller.toggleSelection(item.emergencyType),
+                            // Add container with icon here
+                            secondary: Container(
+                              width: 50,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: (emergencyIcons[item.emergencyType]?["color"] ??
+                                    emergencyIcons["default"]!["color"])
+                                    .withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child:  Icon(
+                                emergencyIcons[item.emergencyType]?["icon"] ??
+                                    emergencyIcons["default"]!["icon"],
+                                color: emergencyIcons[item.emergencyType]?["color"] ??
+                                    emergencyIcons["default"]!["color"],
+                                size: 22,
+                              ),
+                            ),
+                            title: Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: Text(item.emergencyType,
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w600,
+                                  )),
+                            ),
+                            subtitle: Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: Text(item.description, style:TextStyle(fontSize: 16,fontWeight: FontWeight.w500)),
+                            ),
+                          ),
+                        ));
                   },
                 ),
               ),
@@ -85,7 +202,7 @@ class SosScreen extends StatelessWidget {
                   secondary: Icon(Icons.visibility_off, color: Colors.grey[600]),
                   contentPadding: EdgeInsets.zero,
                   activeColor: Colors.green[800],
-                  activeTrackColor: Colors.green.withOpacity(0.9)
+                  activeTrackColor: Colors.green.withAlpha((0.9 * 255).round())
               )),
 
               const SizedBox(height: 10),
