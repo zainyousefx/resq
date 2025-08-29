@@ -64,13 +64,17 @@ class RTexts {
       "Welcome to ResQ app : Your Account is Created.";
 
   //-- home
-  static const String homeAppbarTitle = "Good day Zain!";
+  static const String homeAppbarTitle = "Good day!";
   static const String homeAppbarSubTitle = "Latest Earthquakes";
   static const String sliderTitle = "Filter by Magnitude:";
   static const String sliderSubTitle = "Drag the handles to adjust the magnitude range";
 
   //-- prepare
-  static const String prepareAppbarTitle = "Good day Zain!";
+  static const String prepareAppbarTitle = "Good day!";
   static const String prepareAppbarSubTitle = "Be Prepared";
   static const String prepareCloseFriendsSubTitle = "My Trusted Contacts";
+
+  //- sos screen
+  static const String noticeBody = "Reports cannot be edited or deleted after submission. Emergency services will be notified immediately";
+
 }
