@@ -16,6 +16,7 @@ class SearchUserScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    controller.fetchUserStatus();
     return Column(
       children: [
         RSettingButton(
@@ -27,6 +28,7 @@ class SearchUserScreen extends StatelessWidget {
           title: 'Trusted Network',
           subtitle: "Your support network and contacts",
           color: Colors.green,
+          trailing: Icon(Icons.arrow_forward_ios ),
         ),
         SizedBox(
           height: RSizes.spaceBtwSections,
@@ -34,10 +36,17 @@ class SearchUserScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: Obx(() {
+            final isUnsafe = controller.userStatus.value == 'Unsafe';
+
             return ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isUnsafe ? RColors.primary : Colors.green,
+                shadowColor: Colors.transparent,
+                side: BorderSide.none,
+              ),
               onPressed: controller.isLoadingButton.value
-                  ? () {} // do nothing when already loading
-                  : controller.markSafe,
+                  ? null
+                  : controller.toggleSafeStatus,
               child: controller.isLoadingButton.value
                   ? const SizedBox(
                 height: 20,
@@ -47,10 +56,34 @@ class SearchUserScreen extends StatelessWidget {
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                 ),
               )
-                  : const Text("Mark Yourself Safe"),
+                  : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  isUnsafe ? "You are NOT Safe" : "You are Safe",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  isUnsafe
+                      ? "Click to mark yourself Safe"
+                      : "Click to mark yourself Not Safe",
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white70,
+                  ),
+                ),
+              ],
+            ),
             );
           }),
-        ),
+        )
+,
         SizedBox(
           height: RSizes.spaceBtwSections,
         ),
@@ -87,7 +120,7 @@ class SearchUserScreen extends StatelessWidget {
           child: TextField(
             controller: searchController,
             decoration: InputDecoration(
-              labelText: 'Search by name or username',
+              labelText: 'Search by username',
               suffixIcon: IconButton(
                 icon: const Icon(Icons.search),
                 onPressed: () {

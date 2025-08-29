@@ -11,10 +11,51 @@ class UserSearchController extends GetxController {
   final RxSet<int> trustedIds = <int>{}.obs;
   var trustedContacts = <MarkedUserModel>[].obs;
   final RxSet<int> loadingUserIds = <int>{}.obs;
+  // NEW: track user status + location
+  var userStatus = ''.obs;
+  var lastLocation = Rxn<Map<String, dynamic>>();
   @override
   void onClose() {
     searchResults.clear();
     super.onClose();
+  }
+
+  /// Fetch user status and last location
+  Future<void> fetchUserStatus() async {
+    try {
+      final response = await DioSingleton().dioInstance.get(
+        '/api/profiles/user/status/',
+      );
+
+      final data = response.data;
+      userStatus.value = data['status'] ?? '';
+      lastLocation.value = data['last_location'];
+    } catch (e) {
+      RLoaders.errorSnackBar(title: 'Error', message: 'Failed to fetch user status.');
+    }
+  }
+  /// Toggle between Safe/Unsafe
+  Future<void> toggleSafeStatus() async {
+    isLoadingButton.value = true;
+
+    // Decide new status based on current
+    final newStatus = (userStatus.value == 'Unsafe') ? 'Safe' : 'Unsafe';
+
+    try {
+      await DioSingleton().dioInstance.put(
+        '/api/profiles/mark/status/',
+        data: {
+          "status": newStatus,
+        },
+      );
+
+      userStatus.value = newStatus; // update locally
+      RLoaders.successSnackBar(title: 'Success', message: 'You are now marked $newStatus.');
+    } catch (e) {
+      RLoaders.errorSnackBar(title: 'Error', message: 'Failed to update status.');
+    } finally {
+      isLoadingButton.value = false;
+    }
   }
   Future<void> markSafe() async {
     isLoadingButton.value = true;
