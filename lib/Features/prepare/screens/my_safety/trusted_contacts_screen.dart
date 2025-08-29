@@ -11,7 +11,7 @@ import 'contact_card.dart';
 class TrustedContactsScreen extends StatelessWidget {
   TrustedContactsScreen({super.key});
 
-  final controller = Get.find<UserSearchController>();
+  final UserSearchController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {

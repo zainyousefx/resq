@@ -4,8 +4,14 @@ import '../../Features/auth/controllers/login/login_controller.dart';
 import '../../Features/auth/controllers/onboarding/onboarding_contoller.dart';
 import '../../Features/auth/controllers/password_configuration/forgot_password_controller.dart';
 import '../../Features/auth/controllers/password_configuration/reset_password_controller.dart';
+import '../../Features/home/controllers/SOS_controller.dart';
 import '../../Features/home/controllers/news_controller.dart';
+import '../../Features/home/controllers/user_report_controller.dart';
 import '../../Features/maps/controllers/map_controller.dart';
+import '../../Features/personalization/controllers/audit_controller.dart';
+import '../../Features/personalization/controllers/change_password_controller.dart';
+import '../../Features/personalization/controllers/edit_personal_info_controller.dart';
+import '../../Features/personalization/controllers/edit_user_info_controller.dart';
 import '../../Features/personalization/controllers/settings_controller.dart';
 import '../../Features/prepare/controllers/first_aid_controller.dart';
 import '../../Features/prepare/controllers/safety_tips_controller.dart';
@@ -29,6 +35,8 @@ class MainBinding extends Bindings {
 
     ///home controller
     Get.lazyPut<NewsController>(() => NewsController(),fenix: true);
+    Get.lazyPut<ReportsController>(() => ReportsController(),fenix: true);
+    Get.lazyPut<SosController>(() => SosController(),fenix: true);
 
     /// Safety tips controller
     Get.lazyPut<SafetyTipsController>(() => SafetyTipsController(),fenix: true);
@@ -41,6 +49,10 @@ class MainBinding extends Bindings {
 
     /// settings controller
     Get.lazyPut<SettingsController>(() => SettingsController(), fenix: true);
+    Get.lazyPut<EditPersonalInfoController>(() => EditPersonalInfoController(), fenix: true);
+    Get.lazyPut<EditUserInfoController>(() => EditUserInfoController(), fenix: true);
+    Get.lazyPut<ChangePasswordController>(() => ChangePasswordController(), fenix: true);
+    Get.lazyPut<AuditController>(() => AuditController(), fenix: true);
 
 
 

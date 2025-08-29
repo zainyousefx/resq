@@ -7,7 +7,7 @@ import '../controllers/edit_user_info_controller.dart';
 class EditUserInfoScreen extends StatelessWidget {
   EditUserInfoScreen({Key? key}) : super(key: key);
 
-  final EditUserInfoController controller = Get.put(EditUserInfoController());
+  final EditUserInfoController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {

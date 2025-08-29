@@ -14,7 +14,7 @@ class AuditScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(AuditController());
+    final AuditController controller = Get.find();
 
     // Trigger API call when screen opens
     WidgetsBinding.instance.addPostFrameCallback((_) {

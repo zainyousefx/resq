@@ -9,7 +9,7 @@ class EditPersonalInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final EditPersonalInfoController controller = Get.put(EditPersonalInfoController());
+    final EditPersonalInfoController controller = Get.find();
 
     return Scaffold(
       appBar: AppBar(title: const Text("Edit Personal Info")),
