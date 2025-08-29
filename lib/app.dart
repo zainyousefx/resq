@@ -34,6 +34,7 @@ class _AppState extends State<App> {
     return GetMaterialApp(
       initialBinding: MainBinding(),
       themeMode: ThemeMode.system,
+      debugShowCheckedModeBanner: false,
       theme: RAppTheme.lightTheme,
       darkTheme: RAppTheme.darkTheme,
       home:const DeciderScreen(),
