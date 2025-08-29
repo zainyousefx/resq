@@ -3,6 +3,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/core/utils/helpers/helper_functions.dart';
 import '../../../../core/constants/sizes.dart';
 import '../../models/news_model.dart';
+import 'map_popup.dart';
+import 'package:get/get.dart';
 
 class NewsCard extends StatelessWidget {
   final NewsModel news;
@@ -20,125 +22,192 @@ class NewsCard extends StatelessWidget {
       elevation: 3,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
-        padding: const EdgeInsets.all(RSizes.md),
+        padding: const EdgeInsets.all(RSizes.md+5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Title + Magnitude + glowing icon row
+            // Top row: Magnitude + Label + Map button
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Left part: Magnitude + Label
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: [
-                      Text(
-                        news.title,
-                        style: Theme.of(context).textTheme.headlineSmall,
+                      // Magnitude container
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: color.withAlpha((0.01 * 255).round()),
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: color.withAlpha((0.3 * 255).round()),
+                              blurRadius: 0.2,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          'M ${news.mag}',
+                          style: TextStyle(
+                              color: color, fontWeight: FontWeight.w600),
+                        ),
                       ),
-                      const SizedBox(height: RSizes.sm),
-                      Text(
-                        'Magnitude: ${news.mag}',
-                        style: TextStyle(color: color, fontWeight: FontWeight.w600),
+                      const SizedBox(width: 8),
+                      // Label container with pulse icon
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.grey.withAlpha((0.19 * 255).round()),
+                              blurRadius: 0.2,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.bolt, color: color, size: 18),
+                            const SizedBox(width: 2),
+                            Text(
+                              label,
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: color.withAlpha((0.01 * 255).round()), // 1% opacity
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: color.withAlpha((0.3 * 255).round()),
-                        blurRadius: 0.2,
-                        spreadRadius: 1,
+                const SizedBox(width: 8),
+                // Map button
+                GestureDetector(
+                  onTap: () {
+                    Get.dialog(
+                      Dialog(
+                        insetPadding: const EdgeInsets.all(16),
+                        backgroundColor: Colors.transparent,
+                        child: Container(
+                          height:
+                          MediaQuery.of(Get.context!).size.height * 0.7,
+                          decoration: BoxDecoration(
+                            color: Theme.of(Get.context!).scaffoldBackgroundColor,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: MapScreen(
+                              lat: news.lat,
+                              lon: news.lon,
+                              title: news.title,
+                            ),
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
-                  child: Icon(
-                    Icons.trending_up,
-                    size: RSizes.iconLg,
-                    color: color,
-                  ),
+                      barrierDismissible: true,
+                    );
+                  },
+
+                    child: Icon(Iconsax.map_1, size: RSizes.iconLg),
+
                 ),
               ],
+            ),
+
+            const SizedBox(height: RSizes.md),
+
+            // Place text
+            Text(
+              news.place,
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
 
             const SizedBox(height: RSizes.defaultSpace),
 
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Iconsax.location, size: RSizes.iconSm, color: Colors.grey),
-                    const SizedBox(width: 6),
-                    Expanded(child: Text(news.place, style: TextStyle(fontSize: RSizes.fontSizeMd),)),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 25),
-                  child: Text('Depth ${news.depth}',style: const TextStyle(fontSize: RSizes.fontSizeSm, color: Colors.grey)),
-                ),
-              ],
-            ),
-
-
-            const SizedBox(height: RSizes.spaceBtwItems),
-
+            // Row with Depth + Time containers
             Row(
               children: [
-                const Icon(Iconsax.clock, size: RSizes.iconSm, color: Colors.grey),
-                const SizedBox(width: 6),
-                Text(
-                  news.time,
-                  style: const TextStyle(fontSize: RSizes.fontSizeSm, color: Colors.grey),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: RSizes.spaceBtwItems),
-
-            const Divider(),
-
-            const SizedBox(height: RSizes.spaceBtwText),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                 Expanded(
-                   child: Text(
-                    'Coordinates ${news.lat},${news.lon}',
-                    style: TextStyle(fontSize: RSizes.fontSizeSm, color: Colors.grey),
-                                   ),
-                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: color.withAlpha((0.01 * 255).round()), // 1% opacity
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: color.withAlpha((0.3 * 255).round()),
-                        blurRadius: 0.2,
-                        spreadRadius: 1,
-                      ),
-                    ],
+                Expanded(
+                  child: _InfoContainer(
+                    icon: Iconsax.layer,
+                    title: "Depth",
+                    value: news.depth.toStringAsFixed(2),
                   ),
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      color: color,
-                      fontWeight: FontWeight.bold,
-                    ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _InfoContainer(
+                    icon: Iconsax.clock,
+                    title: "Time",
+                    value: news.time,
                   ),
                 ),
               ],
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// Reusable container widget for info
+class _InfoContainer extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String value;
+
+  const _InfoContainer({
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 70),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.grey.withAlpha((0.15 * 255).round()),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: RSizes.iconSm),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 12,
+
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontSize: 13,
+                      fontWeight: FontWeight.bold
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
