@@ -18,7 +18,9 @@ class MarkedUserModel {
       user: UserSearchModel.fromJson(json),
       photoUrl: json['photo_url'] ?? '',
       status: json['status']?.toString() ?? 'UnSafe',
-      location: json['last_location']?.toString() ?? 'Unknown'
+      location:json ['last_location'] != null
+          ? json['last_location']['address']?.toString() ?? 'Unknown'
+          : 'Unknown',
     );
   }
 }
