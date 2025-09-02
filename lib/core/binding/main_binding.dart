@@ -4,6 +4,7 @@ import '../../Features/auth/controllers/login/login_controller.dart';
 import '../../Features/auth/controllers/onboarding/onboarding_contoller.dart';
 import '../../Features/auth/controllers/password_configuration/forgot_password_controller.dart';
 import '../../Features/auth/controllers/password_configuration/reset_password_controller.dart';
+import '../../Features/auth/controllers/signup/TermsController.dart';
 import '../../Features/home/controllers/SOS_controller.dart';
 import '../../Features/home/controllers/news_controller.dart';
 import '../../Features/home/controllers/user_report_controller.dart';
@@ -17,6 +18,7 @@ import '../../Features/prepare/controllers/first_aid_controller.dart';
 import '../../Features/prepare/controllers/safety_tips_controller.dart';
 import '../../Features/prepare/controllers/safety_tips_details_controller.dart';
 import '../../Features/prepare/controllers/search_controller.dart';
+import '../../data/controllers/user_status_controller.dart';
 import '../connection/dio_remote.dart';
 
 
@@ -25,6 +27,8 @@ class MainBinding extends Bindings {
   void dependencies() async {
     /// Dio singleton instance
     Get.lazyPut(() => DioSingleton().dioInstance,fenix: true);
+    ///  new status controller
+    Get.lazyPut<UserStatusController>(() => UserStatusController(), fenix: true);
 
     ///auth controllers
     Get.lazyPut<OnBoardingController>(() => OnBoardingController());
@@ -53,6 +57,7 @@ class MainBinding extends Bindings {
     Get.lazyPut<EditUserInfoController>(() => EditUserInfoController(), fenix: true);
     Get.lazyPut<ChangePasswordController>(() => ChangePasswordController(), fenix: true);
     Get.lazyPut<AuditController>(() => AuditController(), fenix: true);
+    Get.lazyPut<TermsController>(() => TermsController(), fenix: true);
 
 
 

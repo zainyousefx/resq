@@ -8,7 +8,7 @@ class UserSearchModel {
   final bool online;
 
   final String role;
-  final String photoUrl; // Optional: for the "photo_url" field
+  final String photoUrl;
 
   UserSearchModel({
     required this.id,
@@ -42,7 +42,9 @@ class UserSearchModel {
       lastName: user['last_name'] ?? '',
       username: user['username'] ?? '',
       lastSeen: user['last_seen'] ?? '',
-      location: json['last_location']?.toString()?? 'Unknown',
+      location:json ['last_location'] != null
+          ? json['last_location']['address']?.toString() ?? 'Unknown'
+          : 'Unknown',
       online: user['is_online'] ?? false,
       role: mappedRole,
       photoUrl: json['photo_url'] ?? '',

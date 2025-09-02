@@ -57,25 +57,6 @@ class UserSearchController extends GetxController {
       isLoadingButton.value = false;
     }
   }
-  Future<void> markSafe() async {
-    isLoadingButton.value = true;
-
-    try {
-      await DioSingleton().dioInstance.put(
-        '/api/profiles/mark/status/',
-        data: {
-          "status" : "Safe"
-        },
-      );
-
-      RLoaders.successSnackBar(title: 'Success', message: 'You have been marked safe.');
-    } catch (e) {
-      RLoaders.errorSnackBar(title: 'Error', message: 'Failed to mark as safe.');
-    } finally {
-      isLoadingButton.value = false;
-    }
-  }
-
   Future<void> searchUsers(String query) async {
     if (query.isEmpty) {
       searchResults.clear();

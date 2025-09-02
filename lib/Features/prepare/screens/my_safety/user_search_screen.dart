@@ -4,7 +4,6 @@ import 'package:resqtraining/Features/personalization/screens/widgets/outlined_b
 import 'package:resqtraining/Features/prepare/screens/my_safety/trusted_contacts_screen.dart';
 import '../../../../../core/constants/colors.dart';
 import '../../../../../core/constants/sizes.dart';
-
 import '../../controllers/search_controller.dart';
 import 'contact_card.dart';
 
@@ -26,7 +25,7 @@ class SearchUserScreen extends StatelessWidget {
           },
           icon: Icons.supervised_user_circle,
           title: 'Trusted Network',
-          subtitle: "Your support network and contacts",
+          subtitle: "Your support network and emergency contacts",
           color: Colors.green,
           trailing: Icon(Icons.arrow_forward_ios ),
         ),

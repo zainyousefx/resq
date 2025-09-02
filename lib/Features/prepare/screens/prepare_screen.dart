@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:resqtraining/Features/prepare/screens/safety_tips_screen/safety_tips_Screen.dart';
+import 'package:resqtraining/Features/prepare/screens/tool_kit/tool_kit_screen.dart';
 import '../../../core/common/widgets/custom_shapes/Containers/primary_header_container.dart';
-import '../../../core/common/widgets/custom_shapes/buttons/card_button.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/constants/text_strings.dart';
@@ -53,12 +53,12 @@ class PrepareScreen extends StatelessWidget {
                     },
                     icon: Iconsax.heart,
                     title: 'FIRST AID Center',
-                    subtitle: "Essential safety protocols and emergency procedures ",
+                    subtitle: "Medical emergency protocols and life-saving techniques ",
                     color: RColors.primary,
                     trailing: Icon(Icons.arrow_forward_ios ),
                   ), const SizedBox(height: RSizes.spaceBtwItems),
                   RSettingButton(
-                    onPressed: () {},
+                    onPressed: () {Get.to(() => ToolkitPage());},
                     icon: Icons.build,
                     title: 'Emergency Kit',
                     subtitle: "Essential tools and supplies for emergency situations ",
