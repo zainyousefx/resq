@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import '../../data/controllers/user_status_controller.dart';
 
 
 class LocalNotificationService {
   static final LocalNotificationService _instance =
-      LocalNotificationService._internal();
+  LocalNotificationService._internal();
 
   factory LocalNotificationService() => _instance;
 
   LocalNotificationService._internal();
 
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin();
   bool _isInitialized = false;
 
   Future<void> init() async {
@@ -24,7 +26,7 @@ class LocalNotificationService {
 
       // Initialize with proper icon
       const AndroidInitializationSettings androidSettings =
-          AndroidInitializationSettings("@mipmap/ic_launcher");
+      AndroidInitializationSettings("@mipmap/ic_launcher");
 
       final InitializationSettings settings = InitializationSettings(
         android: androidSettings,
@@ -63,24 +65,27 @@ class LocalNotificationService {
 
     await _flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
+        AndroidFlutterLocalNotificationsPlugin
+    >()
         ?.createNotificationChannel(channel);
   }
 
   void _handleNotificationResponse(NotificationResponse response) {
     final action = response.actionId;
+    final userStatusController = Get.find<UserStatusController>();
     switch (action) {
       case 'safe':
+        userStatusController.markSafe();
         print("Safe");
         // HttpQuakeRequests.markSafe(true);
         break;
       case 'sos':
+        userStatusController.markUnsafe();
         print("SOS");
         // HttpQuakeRequests.markSafe(false);
         break;
       default:
-        // HttpQuakeRequests.markSafe(true);
+      // HttpQuakeRequests.markSafe(true);
       // Handle main notification tap
     }
   }
@@ -95,34 +100,34 @@ class LocalNotificationService {
 
     try {
       const AndroidNotificationDetails androidDetails =
-          AndroidNotificationDetails(
-            'high_importance_channel',
-            'High Importance Notifications',
-            channelDescription: 'Channel for emergency alerts',
-            importance: Importance.max,
-            priority: Priority.high,
-            playSound: true,
-            // sound: RawResourceAndroidNotificationSound('notification'),
-            colorized: true,
-            color: Colors.blueGrey,
-            ledOnMs: 1000,
-            ledOffMs: 500,
-            enableVibration: true,
-            // vibrationPattern: Int64List.fromList([0, 250, 250, 250]),
-            // icon: 'ic_notification', // Must match your actual icon file
-            actions: [
-              AndroidNotificationAction(
-                'safe',
-                'I\'m Safe',
-                showsUserInterface: true,
-              ),
-              AndroidNotificationAction(
-                'sos',
-                'SOS Help',
-                showsUserInterface: true,
-              ),
-            ],
-          );
+      AndroidNotificationDetails(
+        'high_importance_channel',
+        'High Importance Notifications',
+        channelDescription: 'Channel for emergency alerts',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        // sound: RawResourceAndroidNotificationSound('notification'),
+        colorized: true,
+        color: Colors.blueGrey,
+        ledOnMs: 1000,
+        ledOffMs: 500,
+        enableVibration: true,
+        // vibrationPattern: Int64List.fromList([0, 250, 250, 250]),
+        // icon: 'ic_notification', // Must match your actual icon file
+        actions: [
+          AndroidNotificationAction(
+            'safe',
+            'I\'m Safe',
+            showsUserInterface: true,
+          ),
+          AndroidNotificationAction(
+            'sos',
+            'SOS Help',
+            showsUserInterface: true,
+          ),
+        ],
+      );
 
       const NotificationDetails notificationDetails = NotificationDetails(
         android: androidDetails,
@@ -148,17 +153,17 @@ class LocalNotificationService {
   }
 
   Future<void> _showFallbackNotification(
-    int id,
-    String? title,
-    String? body,
-  ) async {
+      int id,
+      String? title,
+      String? body,
+      ) async {
     const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'high_importance_channel',
-          'High Importance Notifications',
-          importance: Importance.high,
-          icon: 'ic_notification',
-        );
+    AndroidNotificationDetails(
+      'high_importance_channel',
+      'High Importance Notifications',
+      importance: Importance.high,
+      icon: 'ic_notification',
+    );
 
     await _flutterLocalNotificationsPlugin.show(
       id,
