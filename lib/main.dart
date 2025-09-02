@@ -10,7 +10,6 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,);
 
-  await Firebase.initializeApp();
   await FirebaseNotificationService.initialize();
   runApp(const App());
 }
