@@ -55,7 +55,7 @@ class SosController extends GetxController {
       // Wait for WebSocket to be connected (optional)
       if (!ws.isConnected) {
         final token = await AuthService.getAccessToken();
-        await ws.connect("$token", "wss://resq-zqbn.onrender.com/ws/alerts/location/");
+        await ws.connect("$token", "wss://resqserver.up.railway.app/ws/alerts/location/");
       }
 
 
