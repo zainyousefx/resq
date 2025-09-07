@@ -45,7 +45,7 @@ class RTexts {
   // -- Authentication Headings
   static const String loginTitle = "Welcome back!";
   static const String loginSubTitle =
-      "Discover Limitless Choices and Unmatched Convenience.";
+      "Stay prepared and connected, your safety is always our mission.";
   static const String signupTitle = "Let’s create your account";
   static const String forgetPasswordTitle = "Forgot password";
   static const String forgetPasswordSubTitle =
