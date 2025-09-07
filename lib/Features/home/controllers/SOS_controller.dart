@@ -1,4 +1,5 @@
 
+import 'dart:async';
 import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -74,12 +75,63 @@ class SosController extends GetxController {
       // Send over WebSocket
       ws.sendMessage(jsonEncode(payload));
 
-      // Feedback
-      RLoaders.successSnackBar(title: "SOS Sent", message: "Your emergency types have been sent!");
+      // ✅ Listen only once for the server response
+      late StreamSubscription sub;
+      sub = ws.getMessages().listen(
+            (data) {
+          try {
+            final response = jsonDecode(data);
+
+            if (response is Map && response.containsKey('data')) {
+              final serverMsg = response['data'].toString();
+
+              if (serverMsg == 'Report Saved Waiting To Be Verified!') {
+                RLoaders.successSnackBar(
+                  title: "SOS Sent",
+                  message: serverMsg,
+                );
+              } else if (serverMsg == 'SOS Sent!') {
+                RLoaders.successSnackBar(
+                  title: "SOS Confirmed",
+                  message: serverMsg,
+                );
+              } else {
+                RLoaders.errorSnackBar(
+                  title: "Unexpected Response",
+                  message: serverMsg,
+                );
+              }
+            } else {
+              RLoaders.errorSnackBar(
+                title: "Invalid Response",
+                message: data.toString(),
+              );
+            }
+          } catch (_) {
+            // Fallback if response isn’t JSON
+            RLoaders.successSnackBar(
+              title: "Response",
+              message: data.toString(),
+            );
+          } finally {
+            sub.cancel(); // 🛑 stop listening after the first message
+          }
+        },
+        onError: (err) {
+          RLoaders.errorSnackBar(
+            title: "WebSocket Error",
+            message: err.toString(),
+          );
+          sub.cancel();
+        },
+      );
     } catch (e) {
-      RLoaders.errorSnackBar(title: "Error", message: "Failed to send SOS: $e");
-    }finally {
-      isSubmitting.value = false;  // Stop loading indicator
+      RLoaders.errorSnackBar(
+        title: "Error",
+        message: "Failed to send SOS: $e",
+      );
+    } finally {
+      isSubmitting.value = false;
     }
   }
 }
