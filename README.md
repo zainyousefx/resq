@@ -8,13 +8,13 @@ ResQ is designed for the city of **Latakia, Syria**, focusing initially on **ear
 ## 📱 Screenshots
 ### 🔹 signup Screen
 ![photo_2025-09-06_02-54-39](https://github.com/user-attachments/assets/105601b2-580b-48b0-9fb8-8b6b29e79940)
-### 🔹 verify account with otp]
+### 🔹 verify account with otp
 ![photo_2025-09-06_03-06-28](https://github.com/user-attachments/assets/cbde6013-1922-4bd2-94ed-c54b07d9c0eb)
 ### 🔹 Login Screen
 ![photo_2025-09-06_02-49-13](https://github.com/user-attachments/assets/d44372e6-58a9-4527-83ca-8368353f6508)
 ### 🔹 hompage Screen
  ![photo_2025-09-03_11-43-26](https://github.com/user-attachments/assets/76aa465c-eaf1-44a8-9fb4-a7259376f341)
-### 🔹 disasterlocation on maps Screen
+### 🔹 disaster location on maps Screen
 ![jjjjjjjj](https://github.com/user-attachments/assets/11fb9845-4897-44a1-8331-d00f6947a3fe)
 ### 🔹 report form Screen
 ![photo_2025-09-03_11-43-30](https://github.com/user-attachments/assets/7ba1e6cf-44b3-4557-9d8a-2586259701b7)
@@ -34,7 +34,7 @@ ResQ is designed for the city of **Latakia, Syria**, focusing initially on **ear
 ![photo_2025-09-06_02-49-14](https://github.com/user-attachments/assets/42f2244b-28fa-4e79-94a0-a0ea70d30310)
 ### 🔹 trusted conacts Screen
 ![photo_2025-09-06_03-08-26](https://github.com/user-attachments/assets/79cf99bd-4059-4dcb-9f90-af16e8d32ce1)
-### 🔹 nearest hospitals -- shelters-- police stations Screen
+### 🔹 nearest hospitals -- shelters -- police stations Screen
 ![photo_2025-09-03_11-43-29](https://github.com/user-attachments/assets/fbb2c522-3658-4889-a640-93cbeeab4145)
 ### 🔹 user info Screen
 ![photo_2025-07-20_08-49-11](https://github.com/user-attachments/assets/b1e1f796-3bb8-490f-be29-aad7cbc055f5)
